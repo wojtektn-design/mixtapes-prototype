@@ -432,7 +432,7 @@ pages.accueil=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),lp=P
  <div class="tgrid">${Object.keys(TH).map(k=>`<button data-th="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${THI[k]}</svg><b>${esc(TH[k])}</b><span>${esc(THD[k])}</span></button>`).join('')}</div>
 </div></section>
 <section class="news wrap band" id="newsletter"><div class="in"><div><h2>Inscrivez-vous à notre newsletter</h2><p style="margin:12px 0 0;font-size:18px">Pour ne rien rater des études menées dans Mixtapes, stay tuned !</p></div><form class="nlf" id="nlf" novalidate>
- <div class="f"><label for="nl-n">Nom</label><input id="nl-n" name="nom" type="text" autocomplete="name" placeholder="Prénom Nom" required><p class="err" id="nl-n-e" hidden>Indiquez votre nom.</p></div>
+ <div class="f"><label for="nl-n">Nom</label><input id="nl-n" name="nom" type="text" autocomplete="name" placeholder="Votre nom" required><p class="err" id="nl-n-e" hidden>Indiquez votre nom.</p></div>
  <div class="f"><label for="nl-m">Adresse e-mail</label><input id="nl-m" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" required><p class="err" id="nl-m-e" hidden>Indiquez une adresse e-mail valide.</p></div>
  <label class="ck"><input type="checkbox" id="nl-c" required><span>J’accepte de recevoir la newsletter de Mixtapes. Désinscription possible à tout moment.</span></label><p class="err" id="nl-c-e" hidden>Cochez la case pour vous abonner.</p>
  <button class="btn" type="submit">Je m’abonne</button>
