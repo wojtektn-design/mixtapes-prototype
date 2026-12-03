@@ -411,7 +411,7 @@ pages.accueil=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),lp=P
  mount(){cloud();player();document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{state.theme=b.dataset.th;state.status='tous';location.hash='recherche'});}}};
 
 pages.recherche=()=>({html:`<section class="wrap band"><div class="in">
- <h1 class="ph1">Projets</h1><p class="lead">${PR.length} projets, ${Object.keys(TH).length} thèmes. Les anciennes pages « En cours » et « Terminés » deviennent un simple filtre, calculé depuis les dates.</p>
+ <h1 class="ph1">Projets</h1><p class="lead">Les projets de recherche du labo, en cours et terminés, pour comprendre comment on écoute de la musique à l’ère du streaming.</p>
  ${note('RECORDS (2020‑2025) passe automatiquement en « Terminé ». Les thèmes associés aux projets sont des hypothèses à valider.')}
  <div class="filters" style="margin-top:32px"><div class="chips"><span class="flabel">Statut</span>${[['tous','Tous'],['cours','En cours'],['fini','Terminés']].map(([k,l])=>`<button class="chip" data-st="${k}" aria-pressed="${state.status===k}">${l}</button>`).join('')}</div>
  <div class="chips"><span class="flabel">Thème</span><button class="chip" data-t="" aria-pressed="${!state.theme}">Tous</button>${Object.keys(TH).map(k=>`<button class="chip" data-t="${k}" aria-pressed="${state.theme===k}">${esc(TH[k])}</button>`).join('')}</div></div>
