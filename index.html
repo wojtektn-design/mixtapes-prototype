@@ -309,10 +309,14 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 @media(max-width:700px){.wpan .next{align-items:start}.wpan .next .dt::after{top:auto;bottom:calc(-1*var(--g)/2 - 14px);left:calc(-1*var(--p));right:calc(-1*var(--p));width:auto;height:28px;
  background:radial-gradient(circle at 0 50%,var(--bg) 14px,transparent 14.5px),radial-gradient(circle at 100% 50%,var(--bg) 14px,transparent 14.5px),radial-gradient(circle,var(--bg) 1.8px,transparent 2.3px) left 22px center/10px 10px repeat-x}}
 .vthumb iframe{overflow:hidden}
-.tile.dark .k{min-height:20px;margin-bottom:12px}
-.tile.dark::before{content:"";position:absolute;pointer-events:none;left:-7px;right:-7px;top:48px;height:14px;
- background:radial-gradient(circle at 7px 50%,var(--bg) 7px,transparent 7.5px),radial-gradient(circle at calc(100% - 7px) 50%,var(--bg) 7px,transparent 7.5px),radial-gradient(circle,color-mix(in srgb,var(--bg) 55%,transparent) 1.6px,transparent 2px) left 26px center/10px 10px repeat-x;
- -webkit-mask:linear-gradient(90deg,#000 22px,transparent 22px,transparent 26px,#000 26px,#000 calc(100% - 26px),transparent calc(100% - 26px),transparent calc(100% - 22px),#000 calc(100% - 22px))}
+.tile.tk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;padding:0}
+.tile.tk .stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:24px 26px;min-width:112px}
+.tile.tk .stub .big{font-size:clamp(48px,4.6vw,64px);line-height:.9}
+.tile.tk .stub .mo{font:700 18px/1.1 Figtree,sans-serif}
+.tile.tk .stub .dl{font-size:13px;opacity:.7;margin-top:6px;white-space:nowrap}
+.tile.tk .stub::after{content:"";position:absolute;pointer-events:none;top:0;bottom:0;right:-8px;width:16px;
+ background:radial-gradient(circle at 50% 0,var(--bg) 8px,transparent 8.5px),radial-gradient(circle at 50% 100%,var(--bg) 8px,transparent 8.5px),radial-gradient(circle,var(--bg) 1.6px,transparent 2.1px) center top 20px/10px 10px repeat-y}
+.tile.tk .tb{display:flex;flex-direction:column;gap:10px;padding:24px 24px 24px 28px;min-width:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -465,7 +469,7 @@ pages.accueil=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),lp=P
 <section class="wrap band"><div class="in">
  ${note('L’accueil devient un tableau de bord vivant : prochaine séance, dernière publication et dernier article sont tirés automatiquement des fiches. Plus rien à mettre à jour à la main.')}
  <div class="tiles">
-  ${nx?`<div class="tile dark"><span class="k"><svg class="cal" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>Prochain webinaire<span class="r">${days===0?'aujourd’hui':days===1?'demain':'dans '+days+' j.'}</span></span><span class="big">${fd(nx.d).replace(/ \d{4}$/,'')}</span><h3><a class="cover" href="#seminaire">${esc(nx.ti)}</a></h3><span class="spk">${nx2.map(spLink).join(' et ')}</span></div>`:''}
+  ${nx?`<div class="tile dark tk"><div class="stub"><span class="big">${+nx.d.slice(8)}</span><span class="mo">${MOIS.at(+nx.d.slice(5,7)-1)}</span><span class="dl">${days===0?'aujourd’hui':days===1?'demain':'dans '+days+' j.'}</span></div><div class="tb"><span class="k"><svg class="cal" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>Prochain webinaire</span><h3><a class="cover" href="#seminaire">${esc(nx.ti)}</a></h3><span class="spk">${nx2.map(spLink).join(' et ')}</span></div></div>`:''}
   <a class="tile" href="#publications"><span class="k">Dernière publication<span class="r">${lp.d?fd(lp.d).replace(/ \d{4}$/,''):lp.y}</span></span><h3>${esc(lp.ti)}</h3><span style="color:var(--soft);font-size:14px">${esc(lp.v)}</span></a>
   <a class="tile" href="#journal"><span class="k">Dernier article du blog<span class="r">${fd(la.d).replace(/ \d{4}$/,'')}</span></span><h3>${esc(la.ti)}</h3><span class="tag p pj" style="align-self:flex-start">${esc(PR.find(p=>p.id===la.pr).k)}</span></a>
  </div></div></section>
