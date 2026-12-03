@@ -108,9 +108,8 @@ OPT.unshift(
 const LB='#9db3ff',up=p=>p[0].toUpperCase(),yy=p=>p[1].replace(' – ','–'),num=(p,i)=>p[6]||String(i+1).padStart(2,'0'),fit=(n,w,m,k=.62)=>Math.min(m,w/(n.length*k)).toFixed(0);
 const T=(x,y,t,sz,fill,o='')=>`<text x="${x}" y="${y}" ${F} font-size="${sz}" fill="${fill}" ${o}>${t}</text>`;
 // 9 cercles qui se chevauchent
-const v9=(p,i)=>{const [c1,c2]=[[O,Y],[B,LB],[Y,O]][i],r=[78,70,92][i],st=[112,96,128][i],cy=[140,143,138][i];let o='';for(let k=0;k<6;k++)o+=`<circle cx="${-14+k*st}" cy="${cy}" r="${r}" fill="${k%2?c2:c1}" style="mix-blend-mode:multiply"/>`;
+const v9=(p,i)=>{const [c1,c2]=[[O,Y],[B,LB],[Y,O]][i],r=[78,70,92][i],st=[112,96,128][i],cy=135;let o='';for(let k=0;k<6;k++)o+=`<circle cx="${-14+k*st}" cy="${cy}" r="${r}" fill="${k%2?c2:c1}" style="mix-blend-mode:multiply"/>`;
  o+=T(240,cy+18,up(p),fit(p[0],400,58),i===1?'#fff':K,'font-weight="700" text-anchor="middle" letter-spacing="-1"');
- o+=`<rect x="24" y="20" width="114" height="22" rx="4" fill="none" stroke="${K}" stroke-width="1.5" transform="skewX(-12)" transform-origin="81 31"/>`+T(81,36,'Mixtapes Project',12,K,'font-weight="700" font-style="italic" text-anchor="middle"');
  return svg(C,o)};
 // 10 le grand chiffre
 const v10=(p,i)=>{const bg=[B,O,K][i],mix=[LB,'#ffc2ad','#b9b9b9'][i],n=num(p,i),tx=`x="${W+14}" y="258" text-anchor="end" ${F} font-weight="700" font-size="300" letter-spacing="-12"`;
