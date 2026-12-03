@@ -275,6 +275,8 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .nlf .btn{grid-column:3!important;grid-row:1;align-self:start;margin-top:26px!important;white-space:nowrap}
 .nlf .ck{grid-row:2}.nlf #nl-c-e{grid-row:3}
 @media(max-width:640px){.nlf{grid-template-columns:1fr!important}.nlf .f,.nlf .ck,.nlf #nl-c-e,.nlf .btn{grid-column:1!important;grid-row:auto}.nlf .btn{margin-top:10px!important}}
+.nlf .ck input{appearance:none;-webkit-appearance:none;border:0!important;background:#fff center/14px 14px no-repeat!important;border-radius:4px;cursor:pointer}
+.nlf .ck input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23141414' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E")!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -442,7 +444,7 @@ pages.accueil=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),lp=P
 <section class="news wrap band" id="newsletter"><div class="in"><div><h2>Inscrivez-vous à notre newsletter</h2><p style="margin:12px 0 0;font-size:18px">Pour ne rien rater des études menées dans Mixtapes, stay tuned !</p></div><form class="nlf" id="nlf" novalidate>
  <div class="f"><label for="nl-n">Nom</label><input id="nl-n" name="nom" type="text" autocomplete="name" placeholder="Votre nom" required><p class="err" id="nl-n-e" hidden>Indiquez votre nom.</p></div>
  <div class="f"><label for="nl-m">Adresse e-mail</label><input id="nl-m" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" required><p class="err" id="nl-m-e" hidden>Indiquez une adresse e-mail valide.</p></div>
- <label class="ck"><input type="checkbox" id="nl-c" required><span>J’accepte de recevoir la newsletter de Mixtapes. Désinscription possible à tout moment.</span></label><p class="err" id="nl-c-e" hidden>Cochez la case pour vous abonner.</p>
+ <label class="ck"><input type="checkbox" id="nl-c" required><span>J’accepte de recevoir la newsletter de Mixtapes.<br>Désinscription possible à tout moment.</span></label><p class="err" id="nl-c-e" hidden>Cochez la case pour vous abonner.</p>
  <button class="btn" type="submit">Je m’abonne</button>
 </form>
 <div class="nlok" id="nlok" hidden tabindex="-1"><b>Merci, c’est presque fini.</b><span>Nous venons d’envoyer un e-mail de confirmation à <i id="nlto"></i>. Cliquez sur le lien qu’il contient pour valider votre inscription.</span><button class="btn ghost" type="button" id="nlre">Inscrire une autre adresse</button></div>
