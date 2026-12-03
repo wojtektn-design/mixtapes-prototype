@@ -331,7 +331,7 @@ const F='font-family="Figtree,sans-serif"';
 const v6=(p,i)=>{const bg=[C,B,K][i],cols=bg===C?[B,O,Y,K]:bg===B?['#fff',Y,O,K]:[O,Y,'#fff',B],bx=[250,170,300][i],up=i!==1,tx=bg===C?K:'#fff';let o='';
  cols.forEach((c,k)=>{const y=150+k*17,dx=k*17*(up?1:-1);o+=`<path d="M-10 ${y}H${bx+dx}L${bx+dx+ (up?1:1)*260} ${y+(up?-260:260)}" fill="none" stroke="${c}" stroke-width="13"/>`});
  o+=`<text x="24" y="42" ${F} font-weight="700" font-size="13" letter-spacing="2.5" fill="${tx}">MIXTAPES · C‑60</text><text x="24" y="60" ${F} font-weight="500" font-size="11" letter-spacing="1.5" fill="${tx}" opacity=".7">LOW NOISE</text>`;
- o+=`<text x="24" y="112" ${F} font-weight="700" font-size="${p[0].length>10?34:40}" letter-spacing="-1" fill="${tx}">${p[0]}</text>`;
+ o+=`<text x="24" y="116" ${F} font-weight="700" font-size="${p[0].length>10?40:46}" letter-spacing="-1" fill="${tx}">${p[0]}</text>`;
  o+=`<rect x="${W-62}" y="${up?H-58:22}" width="38" height="36" rx="6" fill="none" stroke="${tx}" stroke-width="2"/><text x="${W-43}" y="${up?H-32:48}" text-anchor="middle" ${F} font-weight="700" font-size="20" fill="${tx}">${'ABA'[i]}</text>`;
  return svg(bg,o)};
 const LB='#9db3ff',up=p=>p[0].toUpperCase(),yy=p=>p[1].replace(' – ','–'),num=(p,i)=>p[6]||String(i+1).padStart(2,'0'),fit=(n,w,m,k=.62)=>Math.min(m,w/(n.length*k)).toFixed(0);
