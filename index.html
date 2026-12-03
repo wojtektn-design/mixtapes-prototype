@@ -247,6 +247,7 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 @media(min-width:901px) and (max-width:1100px){.menu a{padding:8px 10px}nav .in{gap:8px}.cloud{width:50%}.hero .in>div{max-width:50%}}
 .tile.dark{position:relative}.tile .cover{color:inherit;text-decoration:none}.tile .cover::after{content:"";position:absolute;inset:0;border-radius:20px}.tile .spk a{position:relative;z-index:1;color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-decoration-thickness:1.5px;text-underline-offset:4px}.tile .spk a:hover{text-decoration-color:currentColor}.row .au a{text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}.row .au a:hover{text-decoration-color:currentColor}
 .fhero .art{aspect-ratio:16/9}.prj{grid-template-rows:auto auto}.prj .art{aspect-ratio:16/9}.pcard{grid-template-rows:auto 1fr;min-height:0}.pcard .art{aspect-ratio:16/9}@media(max-width:900px){.pcard{min-height:0}}
+.dz{display:block;width:100%;height:380px;border:0;border-radius:14px;background:#1e1e1e}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -369,6 +370,7 @@ const MAP={melodynamics:[v12,0],dromnbass:[v9,0],records:[v10,0],familyaffair:[v
 return p=>{const m=MAP[p.id]||[ALL[p.sd%ALL.length],p.sd%3],now=new Date().getFullYear()+new Date().getMonth()/12,pr=p.e?Math.max(0,Math.min(1,(now-p.s)/(p.e+1-p.s))):.5,u=++UID;
  return m[0]([p.k,p.e?p.s+' – '+p.e:'depuis '+p.s,done(p)?'Terminé':'En cours',p.sd,p.c,pr,String(PR.indexOf(p)+1).padStart(2,'0')],m[1]).replace(/(id="|url\(#)([a-z]\d)/g,(x,a,b)=>a+b+'_'+u)}})();
 function art(c,seed){const p=PR.find(x=>x.sd===seed);return p?projArt(p):art0(c,seed)}
+const DZ_OK=/(github\.io|cnrs\.fr)$/.test(location.hostname),dzId=u=>(String(u||'').match(/playlist\/(\d+)/)||[])[1];
 function bars(c,seed,bg){const r=rng(seed),b=bg||c,f=ink(b);let o='';for(let k=0;k<40;k++){const h=20+Math.abs(Math.sin(k*.7+seed))*80+r()*80;o+=`<rect x="${k*15}" y="${(200-h).toFixed(0)}" width="9" height="${h.toFixed(0)}" rx="4" fill="${b==='#141414'?c:f}" opacity="${(.35+r()*.6).toFixed(2)}"/>`}
  return `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="600" height="200" fill="${b}"/>${o}</svg>`}
 const COLS=['#ff5928','#003df1'];
@@ -494,7 +496,7 @@ pages.personne=id=>{const q=P(id);if(!q)return pages.labo();const prj=PR.filter(
   ${q.t?`<p style="margin:0;font-weight:600;font-size:18px">${esc(cap(q.t))}</p>`:''}<p class="bio">${esc(q.b)}</p>${note('Titre et bio reprennent le site actuel, reformulés : le texte exact reste à recoller. La photo sera reprise telle quelle.')}
   <p style="margin:0;color:var(--soft)">${prj.length} projet${prj.length>1?'s':''} · ${pubs.length} publication${pubs.length>1?'s':''}${ses.length?' · '+ses.length+' séance'+(ses.length>1?'s':'')+' au séminaire':''}</p>
   ${q.u?`<div class="ctas"><a class="btn ghost" href="${q.u}" target="_blank" rel="noopener">En savoir plus ↗</a></div>`:''}</div>
-  <aside class="mix" aria-label="Sa mixtape"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:${c}">Sa mixtape</b><span style="font-size:14px;color:#c9c4bb">sur Deezer</span></div><div class="wave">${bars(c,q.i*7+3,'#141414').replace(/fill="#141414" opacity/g,`fill="${c}" opacity`)}</div><a class="btn" href="${q.mx}" target="_blank" rel="noopener" style="background:${c};color:#fff;justify-self:start">▶ Écouter la mixtape de ${esc(q.n.split(' ')[0])}</a></aside>
+  <aside class="mix" aria-label="Sa mixtape"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:${c}">Sa mixtape</b><span style="font-size:14px;color:#c9c4bb">sur Deezer</span></div>${DZ_OK&&dzId(q.mx)?`<iframe class="dz" title="Mixtape de ${esc(q.n)} sur Deezer" src="https://widget.deezer.com/widget/dark/playlist/${dzId(q.mx)}" allow="encrypted-media; clipboard-write" loading="lazy"></iframe>`:`<div class="wave">${bars(c,q.i*7+3,'#141414').replace(/fill="#141414" opacity/g,'fill="'+c+'" opacity')}</div><a class="btn" href="${q.mx}" target="_blank" rel="noopener" style="background:${c};color:#fff;justify-self:start">▶ Écouter la mixtape de ${esc(q.n.split(' ')[0])}</a>`}</aside>
  </div>
  ${prj.length?`<div class="sec"><h2>Ses projets</h2><div class="grid3">${prj.map(pcard).join('')}</div></div>`:''}
  <div class="cols sec">
