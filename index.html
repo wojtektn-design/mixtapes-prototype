@@ -403,7 +403,7 @@ pages.accueil=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),lp=P
   <a class="tile" href="#journal"><span class="k">Dans le Journal · ${fd(la.d)}</span><h3>${esc(la.ti)}</h3><span class="tag p" style="align-self:flex-start">${esc(PR.find(p=>p.id===la.pr).k)}</span></a>
  </div></div></section>
 <section class="wrap band" style="padding-top:0"><div class="in">
- <div class="head"><h2>${PR.filter(p=>!done(p)).length} projets en cours, à écouter un par un</h2><a href="#recherche">Tous les projets →</a></div>
+ <div class="head"><h2>${PR.filter(p=>!done(p)).length} projets en cours</h2><a href="#recherche">Tous les projets →</a></div>
  <div class="player" id="player"><ul class="tracks" id="tracks"></ul><div id="pcard"></div></div>
 </div></section>
 <section class="themes wrap band"><div class="in">
