@@ -135,8 +135,8 @@ a.tag:hover{filter:brightness(.95)}
 .prj .b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px}
 .prj h3{font-size:26px;min-width:0}.prj .tag,.post .tag:not(.p){background:var(--bg)}.prj .head .chips{flex:1;min-width:0;margin:0}.prj{grid-template-rows:auto 1fr!important}.prj .b{justify-content:flex-start;align-self:stretch}.prj .b>p{color:var(--ink);margin:0;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:8 4 3}.prj .head{align-items:end;margin:auto 0 0!important;padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:12px}.prj .date{align-self:flex-end;line-height:28px;flex:none;white-space:nowrap;font-size:14px;color:var(--soft)}
 .prj p{margin:0;color:var(--soft);font-size:15px}
-.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:24px;padding:22px 0;border-top:1.5px solid var(--ink);align-items:start}
-.row .y{font:700 30px/1 Figtree,sans-serif;}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:24px;padding:32px 0;border-top:1.5px solid var(--ink);align-items:start}
+.row .y{font:700 30px/1 Figtree,sans-serif;}.row .pb>:last-child{margin-bottom:0}.row h3{margin-top:0}
 .row .y small{display:block;font:500 13px Figtree;color:var(--soft);margin-top:8px;letter-spacing:0}
 .row h3{font-size:21px;line-height:1.2}
 .row .au{margin:8px 0 4px;font-size:15px}
@@ -453,7 +453,7 @@ pages.publications=()=>({html:`<section class="wrap band"><div class="in">
  <div class="filters" style="margin-top:32px"><div class="search"><label for="q" style="position:absolute;left:-9999px">Chercher</label><input id="q" type="search" placeholder="Titre, auteur·e, revue…" value="${esc(state.pq)}"></div>
  <div class="chips"><span class="flabel">Type</span>${['Tous','Article','Chapitre','Communication','Preprint'].map(t=>`<button class="chip" data-ty="${t}" aria-pressed="${state.ptype===t}">${t}</button>`).join('')}</div>
  <div class="chips"><span class="flabel">Thème</span><button class="chip" data-t="" aria-pressed="${!state.pth}">Tous</button>${[...new Set(PU.map(u=>u.th))].map(k=>`<button class="chip" data-t="${k}" aria-pressed="${state.pth===k}">${esc(TH[k])}</button>`).join('')}</div></div>
- <p class="count" id="cnt"></p><div id="list" style="margin-top:16px"></div></div></section>`,
+ <p class="count" id="cnt"></p><div id="list" style="margin-top:32px"></div></div></section>`,
  mount(){const draw=()=>{const q=state.pq.toLowerCase();const l=PU.filter(u=>(state.ptype==='Tous'||u.t===state.ptype)&&(!state.pth||u.th===state.pth)&&(!q||(u.ti+' '+u.v+' '+u.au.map(a=>P(a)?P(a).n:a).join(' ')).toLowerCase().includes(q)));
   $('#cnt').textContent=l.length+(l.length>1?' publications':' publication');$('#list').innerHTML=l.length?l.map(pubRow).join(''):`<div class="empty">Aucune publication ne correspond. <button class="chip" id="rz" style="margin-left:8px">Tout afficher</button></div>`;
   const rz=$('#rz');if(rz)rz.onclick=()=>{state.ptype='Tous';state.pth='';state.pq='';$('#q').value='';sync();draw()}};
