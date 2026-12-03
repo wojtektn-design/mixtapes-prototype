@@ -90,7 +90,7 @@ a.tag:hover{filter:brightness(.95)}
 .tile{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px;background:var(--panel);text-decoration:none;transition:transform .3s}
 .tile:hover{transform:translateY(-4px)}
 .tile.dark{background:var(--black);color:#fff}
-.tile .k{font-size:14px;opacity:.75}
+.tile .k{font-size:14px;opacity:.75;display:flex;align-items:center;gap:0}.tile .k .r{margin-left:auto;padding-left:12px;white-space:nowrap}
 .tile h3{font-size:22px;line-height:1.15}
 .tile .big{font:700 clamp(40px,4vw,56px)/1 Figtree,sans-serif;color:var(--coral)}
 @media(max-width:900px){.tiles{grid-template-columns:1fr}}
@@ -398,9 +398,9 @@ pages.accueil=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),lp=P
 <section class="wrap band"><div class="in">
  ${note('L’accueil devient un tableau de bord vivant : prochaine séance, dernière publication et dernier article sont tirés automatiquement des fiches. Plus rien à mettre à jour à la main.')}
  <div class="tiles">
-  ${nx?`<div class="tile dark"><span class="k"><svg class="cal" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>Prochain webinaire ${days===0?'aujourd’hui':days===1?'demain':'dans '+days+' jours'}</span><span class="big">${fd(nx.d).replace(/ \d{4}$/,'')}</span><h3><a class="cover" href="#seminaire">${esc(nx.ti)}</a></h3><span class="spk">${nx2.map(spLink).join(' et ')}</span></div>`:''}
-  <a class="tile" href="#publications"><span class="k">Dernière publication · ${esc(lp.t)}</span><h3>${esc(lp.ti)}</h3><span style="color:var(--soft);font-size:14px">${esc(lp.v)}</span></a>
-  <a class="tile" href="#journal"><span class="k">Dans le blog · ${fd(la.d)}</span><h3>${esc(la.ti)}</h3><span class="tag p" style="align-self:flex-start">${esc(PR.find(p=>p.id===la.pr).k)}</span></a>
+  ${nx?`<div class="tile dark"><span class="k"><svg class="cal" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>Prochain webinaire<span class="r">${days===0?'aujourd’hui':days===1?'demain':'dans '+days+' j.'}</span></span><span class="big">${fd(nx.d).replace(/ \d{4}$/,'')}</span><h3><a class="cover" href="#seminaire">${esc(nx.ti)}</a></h3><span class="spk">${nx2.map(spLink).join(' et ')}</span></div>`:''}
+  <a class="tile" href="#publications"><span class="k">Dernière publication<span class="r">${lp.d?fd(lp.d).replace(/ \d{4}$/,''):lp.y}</span></span><h3>${esc(lp.ti)}</h3><span style="color:var(--soft);font-size:14px">${esc(lp.v)}</span></a>
+  <a class="tile" href="#journal"><span class="k">Dernier article du blog<span class="r">${fd(la.d).replace(/ \d{4}$/,'')}</span></span><h3>${esc(la.ti)}</h3><span class="tag p" style="align-self:flex-start">${esc(PR.find(p=>p.id===la.pr).k)}</span></a>
  </div></div></section>
 <section class="wrap band" style="padding-top:0"><div class="in">
  <div class="head"><h2>${PR.filter(p=>!done(p)).length} projets en cours</h2><a href="#recherche">Tous les projets →</a></div>
