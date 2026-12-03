@@ -252,12 +252,14 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .pb>*,.pb .sum{max-width:690px}
 .tip{position:relative}.tip::after{content:attr(data-tip);position:absolute;right:calc(100% + 10px);top:50%;z-index:5;padding:7px 11px;border-radius:8px;background:var(--ink);color:var(--bg);font:500 13px/1.2 Figtree,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(4px,-50%);transition:opacity .15s,transform .15s}.tip:hover::after,.tip:focus-visible::after{opacity:1;transform:translate(0,-50%);transition-delay:.5s}@media(max-width:700px){.tip::after{right:auto;left:0;top:auto;bottom:calc(100% + 8px);transform:none!important}}
 .news .in{display:grid!important;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}.nlf,.nlok{max-width:720px}
-.nlf{display:grid!important;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.nlf[hidden]{display:none!important}
+.nlf{display:grid!important;grid-template-columns:1fr 1fr;gap:20px 32px;align-items:start}.nlf[hidden]{display:none!important}
 .nlf .f{display:grid;gap:6px;min-width:0;align-content:start}
 .nlf label{font-size:14px;font-weight:600}
-.nlf .f input{width:100%;min-width:0;min-height:52px;border-radius:99px;border:1.5px solid #fff;background:#fff;color:#141414;padding:0 22px;font:16px Figtree,sans-serif}
-.nlf .f input:focus-visible,.nlf .ck input:focus-visible{outline:3px solid #141414;outline-offset:2px}
-.nlf .f input[aria-invalid="true"]{border-color:#141414;box-shadow:inset 0 0 0 1.5px #141414}
+.nlf .f input{width:100%;min-width:0;min-height:44px;border-radius:0!important;border:0!important;border-bottom:2px solid #fff!important;background:transparent!important;color:#fff!important;padding:0 0 4px!important;font:500 20px Figtree,sans-serif;caret-color:#141414;transition:border-color .2s,box-shadow .2s}
+.nlf .f input::placeholder{color:#fff;opacity:.6}
+.nlf .f input:focus{outline:none;border-bottom-color:#141414!important;box-shadow:0 2px 0 #141414}.nlf .ck input:focus-visible{outline:3px solid #141414;outline-offset:2px}
+.nlf .f input[aria-invalid="true"]{border-bottom-color:#141414!important}
+.nlf .f input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}
 .nlf .ck{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.45;cursor:pointer}
 .nlf .ck input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:#141414;border-radius:4px}
 .nlf .err{grid-column:1/-1;margin:0;font-size:13px;font-weight:600;color:#141414;background:#fff;border-radius:8px;padding:5px 10px;width:max-content;max-width:100%}
