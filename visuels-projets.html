@@ -114,8 +114,7 @@ const v9=(p,i)=>{const [c1,c2]=[[O,Y],[B,LB],[Y,O]][i],r=[78,70,92][i],st=[112,9
 // 10 le grand chiffre
 const v10=(p,i)=>{const bg=[B,O,K][i],mix=[LB,'#ffc2ad','#b9b9b9'][i],n=num(p,i),tx=`x="${W+14}" y="258" text-anchor="end" ${F} font-weight="700" font-size="300" letter-spacing="-12"`;
  let o=`<clipPath id="a${i}"><rect y="78" width="${W}" height="86"/></clipPath><clipPath id="b${i}"><path d="M0 0H${W}V78H0zM0 164H${W}V${H}H0z"/></clipPath><rect y="78" width="${W}" height="86" fill="#fff"/><text ${tx} fill="#fff" clip-path="url(#b${i})">${n}</text><text ${tx} fill="${mix}" clip-path="url(#a${i})">${n}</text>`;
- o+=`<rect class="pill" x="20" y="26" width="${p[0].length*9+28}" height="30" rx="15" fill="none" stroke="#fff" stroke-width="2"/>`+T(34,47,p[0],16,'#fff','font-weight="700"');
- o+=T(22,246,'PROJET',13,'#fff','font-weight="700" letter-spacing="1.5"')+T(22,226,'MIXTAPES',13,'#fff','font-weight="700" letter-spacing="1.5"');
+ o+=`<rect class="pill" x="20" y="22" width="${p[0].length*12.4+38}" height="40" rx="20" fill="none" stroke="#fff" stroke-width="2"/>`+T(39,50,p[0],22,'#fff','font-weight="700"');
  return svg(bg,o)};
 // 11 bobines concentriques
 const v11=(p,i)=>{const bg=[B,O,K][i],cx=[[150,372],[110,330],[200,430]][i];let o=`<rect y="186" width="${W}" height="84" fill="${C}"/>`;
