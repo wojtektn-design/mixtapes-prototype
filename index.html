@@ -370,7 +370,7 @@ const MAP={melodynamics:[v12,0],dromnbass:[v9,0],records:[v10,0],familyaffair:[v
 return p=>{const m=MAP[p.id]||[ALL[p.sd%ALL.length],p.sd%3],now=new Date().getFullYear()+new Date().getMonth()/12,pr=p.e?Math.max(0,Math.min(1,(now-p.s)/(p.e+1-p.s))):.5,u=++UID;
  return m[0]([p.k,p.e?p.s+' – '+p.e:'depuis '+p.s,done(p)?'Terminé':'En cours',p.sd,p.c,pr,String(PR.indexOf(p)+1).padStart(2,'0')],m[1]).replace(/(id="|url\(#)([a-z]\d)/g,(x,a,b)=>a+b+'_'+u)}})();
 function art(c,seed){const p=PR.find(x=>x.sd===seed);return p?projArt(p):art0(c,seed)}
-const DZ_OK=/(github\.io|cnrs\.fr)$/.test(location.hostname),DZX={"chevau":"14809657463","ott":"13235394643"},dzId=(u,id)=>DZX[id]||(String(u||'').match(/playlist\/(\d+)/)||[])[1];
+const DZ_OK=/(github\.io|cnrs\.fr)$/.test(location.hostname),DZX={"chevau":"14809657463","ott":"13235394643","zimmerlin":"13181114683"},dzId=(u,id)=>DZX[id]||(String(u||'').match(/playlist\/(\d+)/)||[])[1];
 function bars(c,seed,bg){const r=rng(seed),b=bg||c,f=ink(b);let o='';for(let k=0;k<40;k++){const h=20+Math.abs(Math.sin(k*.7+seed))*80+r()*80;o+=`<rect x="${k*15}" y="${(200-h).toFixed(0)}" width="9" height="${h.toFixed(0)}" rx="4" fill="${b==='#141414'?c:f}" opacity="${(.35+r()*.6).toFixed(2)}"/>`}
  return `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="600" height="200" fill="${b}"/>${o}</svg>`}
 const COLS=['#ff5928','#003df1'];
