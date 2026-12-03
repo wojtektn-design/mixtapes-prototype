@@ -412,7 +412,7 @@ pages.accueil=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),lp=P
  <div class="player" id="player"><ul class="tracks" id="tracks"></ul><div id="pcard"></div></div>
 </div></section>
 <section class="themes wrap band"><div class="in">
- <div class="head"><h2>Comment les pratiques d’écoute évoluent-elles à l’ère de l’abondance de l’offre et de la recommandation ?</h2><p style="margin:0;max-width:28em">Mixtapes est un lieu d’expérimentation et d’innovation autour des méthodes mixtes. Cinq thèmes pour entrer dans ses travaux.</p></div>
+ <div class="head"><h2>Comment les pratiques d’écoute évoluent-elles à l’ère de l’abondance de l’offre et de la recommandation ?</h2><p style="margin:0;flex-basis:100%;max-width:48em;font-size:18px;line-height:1.5">Mixtapes est un lieu d’expérimentation et d’innovation autour des méthodes mixtes. Cinq thèmes pour entrer dans ses travaux.</p></div>
  <div class="tgrid">${Object.keys(TH).map(k=>`<button data-th="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${THI[k]}</svg><b>${esc(TH[k])}</b><span>${esc(THD[k])}</span></button>`).join('')}</div>
 </div></section>
 <section class="news wrap band" id="newsletter"><div class="in"><div><h2>Inscrivez-vous à notre newsletter</h2><p style="margin:12px 0 0;font-size:18px">Pour ne rien rater des études menées dans Mixtapes, stay tuned !</p></div><div><a class="btn" href="https://groupes.renater.fr/sympa/subscribe/mixtapes-newsletter" target="_blank" rel="noopener">Je m’abonne ↗</a></div></div></section>`,
