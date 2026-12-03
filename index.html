@@ -666,8 +666,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#nlre'))return;const
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(!b)return;const vp=b.closest('.row').querySelector('.vp'),open=!vp.classList.contains('on');
  document.querySelectorAll('.vp.on').forEach(v=>{v.classList.remove('on');const o=v.closest('.row').querySelector('[data-vid]');o.setAttribute('aria-expanded','false');o.textContent='▶ Regarder';setTimeout(()=>{if(!v.classList.contains('on'))v.querySelector('.vpi').innerHTML=''},460)});
  if(!open)return;const u=b.dataset.vid,box=vp.querySelector('.vpi'),ti=b.closest('.row').querySelector('h3').textContent;
- box.innerHTML='<div class="vph"><b></b><span>Chargement du lecteur Canal-U…</span><a target="_blank" rel="noopener">Ouvrir sur Canal-U ↗</a></div>';box.querySelector('b').textContent=ti;box.querySelector('a').href=u;
- const f=document.createElement('iframe');f.title='Vidéo : '+ti;f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.src=u.replace('/mixtapes-webinar/','/mixtapes-webinar/embed/');box.appendChild(f);
+ box.innerHTML='<div class="vph"><b></b><span>Emplacement du lecteur Canal-U (maquette). La vidéo se lira ici.</span><a target="_blank" rel="noopener">Ouvrir sur Canal-U ↗</a></div>';box.querySelector('b').textContent=ti;box.querySelector('a').href=u;
  vp.classList.add('on');b.setAttribute('aria-expanded','true');b.textContent='Fermer'});
 document.addEventListener('securitypolicyviolation',e=>{if(!/frame/.test(e.effectiveDirective||e.violatedDirective||''))return;document.querySelectorAll('.vpi iframe').forEach(f=>f.remove());document.querySelectorAll('.vph span').forEach(x=>x.textContent='Le lecteur Canal-U ne s’affiche pas dans cet aperçu. Il fonctionne sur la version en ligne.')});
 route();
