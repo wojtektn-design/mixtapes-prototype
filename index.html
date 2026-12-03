@@ -351,21 +351,22 @@ const v12=(p,i)=>{const bg=[K,C,B][i],cols=[[O,'#fff',O],[B,O,Y],['#fff',O,Y]][i
  return svg(bg,o)};
 const v13=(p,i)=>{const c=[O,B,Y][i],ink=i===2?K:'#fff';let o=T(22,40,p[0],28,'#fff','font-weight="700" letter-spacing="-.5"')+`<rect x="${W-70}" y="18" width="48" height="26" fill="none" stroke="${c}" stroke-width="2"/>`+T(W-46,37,'A',17,c,'font-weight="700" text-anchor="middle"');
  o+=`<rect x="14" y="56" width="452" height="146" fill="${c}"/><rect x="56" y="76" width="368" height="100" rx="12" fill="none" stroke="${C}" stroke-width="3"/><rect x="92" y="92" width="296" height="68" rx="6" fill="${K}"/>`;
- {const pr=p[5],tr=[24+(1-pr)*54,24+pr*54],HX=[152,328],cy=126;
- o+=`<clipPath id="m${i}"><rect x="92" y="92" width="296" height="68" rx="6"/></clipPath><g clip-path="url(#m${i})">`;
- HX.forEach((x,k)=>o+=`<circle cx="${x}" cy="${cy}" r="${tr[k].toFixed(1)}" fill="#5a4634"/>`);
- o+=`</g><rect x="212" y="110" width="56" height="32" rx="4" fill="none" stroke="${C}" stroke-width="1.2" opacity=".55"/>`;
- HX.forEach((x,k)=>{o+=`<circle cx="${x}" cy="${cy}" r="20" fill="${C}"/><circle cx="${x}" cy="${cy}" r="11" fill="${K}"/>`;for(let t=0;t<6;t++)o+=`<rect x="${x-2}" y="${cy-12.5}" width="4" height="6.5" fill="${C}" transform="rotate(${t*60+k*30} ${x} ${cy})"/>`})}
+ {const pr=p[5],tr=[58+(1-pr)*84,58+pr*84],HX=[136,344],cy=126;
+ o+=`<clipPath id="m${i}"><rect x="190" y="106" width="100" height="40" rx="5"/></clipPath><rect x="190" y="106" width="100" height="40" rx="5" fill="#2b2b2b"/><g clip-path="url(#m${i})">`;
+ HX.forEach((x,k)=>o+=`<circle cx="${x}" cy="${cy}" r="${tr[k].toFixed(1)}" fill="#6b523c"/>`);
+ o+=`</g><rect x="190" y="106" width="100" height="40" rx="5" fill="none" stroke="${C}" stroke-width="1.5" opacity=".7"/>`;
+ HX.forEach((x,k)=>{o+=`<circle cx="${x}" cy="${cy}" r="26" fill="${C}"/><circle cx="${x}" cy="${cy}" r="14.6" fill="${K}"/>`;for(let t=0;t<6;t++)o+=`<rect x="${x-2.5}" y="${cy-16.1}" width="5" height="8" fill="${C}" transform="rotate(${t*60+k*30} ${x} ${cy})"/>`})}
  for(let j=0;j<4;j++)for(let k=0;k<31;k++)if((k+j)%2===0)o+=`<rect x="${14+k*14.6}" y="${206+j*15}" width="14.6" height="${13-j*3.2}" fill="${c}"/>`;
  return svg(K,o)};
 const v14=(p,i)=>{const bg=[B,O,K][i],ln=[LB,C,B][i],hz=128;let o=T(22,40,'C-'+[60,90,46][i],30,'#fff','font-weight="700" letter-spacing="-.5"');
  let g='';for(let x=0;x<=W;x+=24)g+=`M${x} 0V${hz}`;for(let y=2;y<hz;y+=18)g+=`M0 ${y}H${W}`;for(let x=-560;x<=1040;x+=64)g+=`M240 ${hz}L${x} ${H}`;for(let k=0;k<=9;k++)g+=`M0 ${(hz+142*Math.pow(k/9,1.8)).toFixed(1)}H${W}`;
  o=`<path d="${g}" fill="none" stroke="${ln}" stroke-width="1.3" opacity=".85"/><linearGradient id="h${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg}" stop-opacity=".9"/><stop offset=".6" stop-color="${bg}" stop-opacity=".75"/><stop offset="1" stop-color="${bg}" stop-opacity="0"/></linearGradient><rect width="${W}" height="76" fill="url(#h${i})"/>`+o;
- const pr=p[5],tr=[26+(1-pr)*36,26+pr*36],HX=[139,341],cy=124;
- o+=`<clipPath id="w${i}"><rect x="97" y="84" width="286" height="80" rx="40"/></clipPath><rect x="97" y="84" width="286" height="80" rx="40" fill="${K}" stroke="${ln}" stroke-width="1.5"/><g clip-path="url(#w${i})">`;
- HX.forEach((x,k)=>o+=`<circle cx="${x}" cy="${cy}" r="${tr[k].toFixed(1)}" fill="#5a4634"/>`);
- o+=`</g><rect x="206" y="106" width="68" height="36" rx="4" fill="none" stroke="${C}" stroke-width="1.2" opacity=".55"/>`;
- HX.forEach((x,k)=>{o+=`<circle cx="${x}" cy="${cy}" r="22" fill="${C}"/><circle cx="${x}" cy="${cy}" r="12" fill="${K}"/>`;for(let t=0;t<6;t++)o+=`<rect x="${x-2.2}" y="${cy-13.5}" width="4.4" height="7" fill="${C}" transform="rotate(${t*60+k*30} ${x} ${cy})"/>`});
+ o+=`<rect x="97" y="84" width="286" height="80" rx="40" fill="${K}" stroke="${ln}" stroke-width="1.5"/>`;
+ const pr=p[5],tr=[57+(1-pr)*80,57+pr*80],HX=[139,341],cy=124;
+ o+=`<clipPath id="w${i}"><rect x="192" y="104" width="96" height="40" rx="5"/></clipPath><rect x="192" y="104" width="96" height="40" rx="5" fill="#2b2b2b"/><g clip-path="url(#w${i})">`;
+ HX.forEach((x,k)=>o+=`<circle cx="${x}" cy="${cy}" r="${tr[k].toFixed(1)}" fill="#6b523c"/>`);
+ o+=`</g><rect x="192" y="104" width="96" height="40" rx="5" fill="none" stroke="${C}" stroke-width="1.5" opacity=".7"/>`;
+ HX.forEach((x,k)=>{o+=`<circle cx="${x}" cy="${cy}" r="29" fill="${C}"/><circle cx="${x}" cy="${cy}" r="16.2" fill="${K}"/>`;for(let t=0;t<6;t++)o+=`<rect x="${x-2.5}" y="${cy-17.7}" width="5" height="8" fill="${C}" transform="rotate(${t*60+k*30} ${x} ${cy})"/>`});
  o+=`<rect x="40" y="188" width="400" height="48" fill="${K}"/>`+T(240,221,p[0].toUpperCase(),fit(p[0],340,26,.8),'#fff','font-weight="700" text-anchor="middle" letter-spacing="3"');
  return svg(bg,o)};
 const MAP={melodynamics:[v12,0],dromnbass:[v9,0],records:[v10,0],familyaffair:[v6,0],swing:[v14,1],mama:[v13,2]},ALL=[v2,v9,v10,v12,v13,v14,v6];
