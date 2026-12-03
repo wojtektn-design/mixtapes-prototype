@@ -294,7 +294,7 @@ body{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}.ntoggle{botto
   <input id="pq" type="search" placeholder="Un projet, une personne, une publication, une séance…" autocomplete="off">
   <ul id="pr"></ul>
 </div></div>
-<button class="btn ntoggle" id="nt" aria-pressed="false">Notes de conception</button>
+
 
 <script>
 {
@@ -305,7 +305,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const NOW=new Date(),TODAY=NOW.toISOString().slice(0,10),YEAR=NOW.getFullYear();
 const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const fd=d=>`${+d.slice(8)} ${MOIS.at(+d.slice(5,7)-1)} ${d.slice(0,4)}`;
-const note=t=>`<div class="note"><b>Note.</b> ${t}</div>`;
+const note=t=>'';
 
 /* ---------- données (site actuel, 3 déc. 2026) ---------- */
 const TH={decouverte:'Découverte et recommandation',territoires:'Territoires de l’écoute',famille:'Famille et transmission',methodes:'Méthodes mixtes',rythmes:'Rythmes et contextes'};
@@ -615,7 +615,7 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()===
 
 /* ---------- divers ---------- */
 $('#burger').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
-$('#nt').onclick=()=>{const on=document.body.classList.toggle('notes-on');$('#nt').setAttribute('aria-pressed',on);$('#nt').textContent=on?'Masquer les notes':'Notes de conception'};
+
 $('#fp').innerHTML=PR.filter(p=>!done(p)).map(p=>`<li><a href="#projet-${p.id}">${esc(p.k)}</a></li>`).join('');
 (()=>{const el=document.getElementById('lastmx');if(!el)return;const L=PE.map(q=>[+dzId(q.mx,q.id)||0,q]).sort((a,b)=>b[0]-a[0])[0];if(!L||!L[0])return;const q=L[1],pid=L[0],fn=q.n.split(' ')[0];
 el.innerHTML=`<a class="who" href="#personne-${q.id}" title="Voir la fiche de ${esc(q.n)}"><span class="av">${avatar(q)}</span><div><small>Dernière mixtape ajoutée</small><b>La mixtape de ${esc(fn)}</b></div></a>${DZ_OK?`<iframe class="dz" title="Mixtape de ${esc(q.n)} sur Deezer" src="https://widget.deezer.com/widget/dark/playlist/${pid}" allow="encrypted-media; clipboard-write"></iframe><button class="tg" aria-expanded="false">Titres ▴</button>`:`<div class="ph"><span>Le vrai lecteur Deezer s’affiche ici sur la version en ligne du prototype.</span><a class="btn light" href="https://www.deezer.com/fr/playlist/${pid}" target="_blank" rel="noopener">Écouter sur Deezer ↗</a></div>`}`;
