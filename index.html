@@ -269,6 +269,12 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 @media(max-width:900px){.news .in{grid-template-columns:1fr}}@media(max-width:520px){.nlf{grid-template-columns:1fr}}
 .nlf .err{background:none!important;border-radius:0!important;padding:0!important;width:auto!important;color:#141414!important}
 .nlf .ck{margin-top:10px}.nlf .btn{margin-top:10px}
+.nlf,.nlok{max-width:860px!important}
+.nlf{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important}
+.nlf .f{grid-row:1}.nlf .f label{line-height:20px}
+.nlf .btn{grid-column:3!important;grid-row:1;align-self:start;margin-top:26px!important;white-space:nowrap}
+.nlf .ck{grid-row:2}.nlf #nl-c-e{grid-row:3}
+@media(max-width:640px){.nlf{grid-template-columns:1fr!important}.nlf .f,.nlf .ck,.nlf #nl-c-e,.nlf .btn{grid-column:1!important;grid-row:auto}.nlf .btn{margin-top:10px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
