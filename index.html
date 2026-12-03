@@ -351,7 +351,7 @@ const v12=(p,i)=>{const bg=[K,C,B][i],cols=[[O,'#fff',O],[B,O,Y],['#fff',O,Y]][i
  return svg(bg,o)};
 const v13=(p,i)=>{const c=[O,B,Y][i],ink=i===2?K:'#fff';let o=T(22,40,p[0],28,'#fff','font-weight="700" letter-spacing="-.5"')+`<rect x="${W-70}" y="18" width="48" height="26" fill="none" stroke="${c}" stroke-width="2"/>`+T(W-46,37,'A',17,c,'font-weight="700" text-anchor="middle"');
  o+=`<rect x="14" y="56" width="452" height="146" fill="${c}"/><rect x="56" y="76" width="368" height="100" rx="12" fill="none" stroke="${C}" stroke-width="3"/><rect x="92" y="92" width="296" height="68" rx="6" fill="${K}"/>`;
- {const pr=p[5],tr=[24+(1-pr)*34,24+pr*34],HX=[152,328],cy=126;
+ {const pr=p[5],tr=[24+(1-pr)*54,24+pr*54],HX=[152,328],cy=126;
  o+=`<clipPath id="m${i}"><rect x="92" y="92" width="296" height="68" rx="6"/></clipPath><g clip-path="url(#m${i})">`;
  HX.forEach((x,k)=>o+=`<circle cx="${x}" cy="${cy}" r="${tr[k].toFixed(1)}" fill="#5a4634"/>`);
  o+=`</g><rect x="212" y="110" width="56" height="32" rx="4" fill="none" stroke="${C}" stroke-width="1.2" opacity=".55"/>`;
