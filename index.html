@@ -278,6 +278,13 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .nlf .ck input{appearance:none;-webkit-appearance:none;border:0!important;background:#fff center/14px 14px no-repeat!important;border-radius:4px;cursor:pointer}
 .nlf .ck input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23141414' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E")!important}
 .filters>.search{margin-bottom:18px}
+.vp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}.vp.on{grid-template-rows:1fr}
+.vp>div{overflow:hidden;min-height:0}
+.vpi{position:relative;margin-top:20px;max-width:760px;aspect-ratio:16/9;background:#141414;color:#fff;border-radius:16px;overflow:hidden}
+.vpi iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vph{position:absolute;inset:0;display:grid;align-content:center;justify-items:start;gap:10px;padding:clamp(20px,5%,44px)}
+.vph b{font:700 clamp(18px,2.4vw,26px)/1.2 Figtree,sans-serif;max-width:22em}.vph span{font-size:14px;color:#c9c4bb;max-width:34em}
+.vph a{color:#fff;font-weight:600;font-size:14px;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -510,7 +517,7 @@ pages.seminaire=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),re
  <div class="filters"><div class="chips"><span class="flabel">Saison</span><button class="chip" data-se="" aria-pressed="${!state.sea}">Toutes</button>${seas.map(s=>`<button class="chip" data-se="${s}" aria-pressed="${state.sea===s}">${s}</button>`).join('')}<button class="chip" id="rp" aria-pressed="${state.replay}" style="margin-left:auto">Avec vidéo</button></div></div>
  <p class="count" id="cnt"></p><div id="list"></div></div></div></section>`,
  mount(){const draw=()=>{const l=past.filter(s=>(!state.sea||season(s.d)===state.sea)&&(!state.replay||s.vid));$('#cnt').textContent=l.length+(l.length>1?' séances':' séance');
-  $('#list').innerHTML=l.map(s=>`<article class="row"><div class="y" style="font-size:22px">${fd(s.d).replace(/ \d{4}$/,'')}<small>${s.d.slice(0,4)}</small></div><div><h3>${esc(s.ti)}</h3><p class="au">${spLink(s)}</p><p class="v">${esc(s.af)}</p></div><div class="acts">${s.vid?`<a class="btn" href="${s.vid}" target="_blank" rel="noopener">▶ Vidéo ↗</a>`:''}${s.sl?`<a class="btn ghost" href="${s.sl}" target="_blank" rel="noopener">Slides ↗</a>`:''}${s.pl?`<a class="btn ghost" href="${s.pl}" target="_blank" rel="noopener">Mixtape ↗</a>`:''}</div></article>`).join('')||'<p class="empty">Aucune séance pour ces filtres.</p>';
+  $('#list').innerHTML=l.map(s=>`<article class="row"><div class="y" style="font-size:22px">${fd(s.d).replace(/ \d{4}$/,'')}<small>${s.d.slice(0,4)}</small></div><div><h3>${esc(s.ti)}</h3><p class="au">${spLink(s)}</p><p class="v">${esc(s.af)}</p>${s.vid?`<div class="vp"><div><div class="vpi"></div></div></div>`:''}</div><div class="acts">${s.vid?`<button class="btn" type="button" data-vid="${s.vid}" aria-expanded="false">▶ Regarder</button>`:''}${s.sl?`<a class="btn ghost" href="${s.sl}" target="_blank" rel="noopener">Slides ↗</a>`:''}${s.pl?`<a class="btn ghost" href="${s.pl}" target="_blank" rel="noopener">Mixtape ↗</a>`:''}</div></article>`).join('')||'<p class="empty">Aucune séance pour ces filtres.</p>';
   document.querySelectorAll('[data-se]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.se===state.sea));$('#rp').setAttribute('aria-pressed',state.replay)};
   document.querySelectorAll('[data-se]').forEach(b=>b.onclick=()=>{state.sea=b.dataset.se;soft(draw)});$('#rp').onclick=()=>{state.replay=!state.replay;soft(draw)};draw()}}};
 
@@ -656,6 +663,13 @@ document.addEventListener('submit',e=>{const f=e.target.closest('#nlf');if(!f)re
  if(bad.length){bad[0].focus();return}
  $('#nlto').textContent=m.value.trim();f.hidden=true;const ok=$('#nlok');ok.hidden=false;ok.focus()});
 document.addEventListener('click',e=>{if(!e.target.closest('#nlre'))return;const f=$('#nlf');f.reset();f.hidden=false;$('#nlok').hidden=true;$('#nl-n').focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(!b)return;const vp=b.closest('.row').querySelector('.vp'),open=!vp.classList.contains('on');
+ document.querySelectorAll('.vp.on').forEach(v=>{v.classList.remove('on');const o=v.closest('.row').querySelector('[data-vid]');o.setAttribute('aria-expanded','false');o.textContent='▶ Regarder';setTimeout(()=>{if(!v.classList.contains('on'))v.querySelector('.vpi').innerHTML=''},460)});
+ if(!open)return;const u=b.dataset.vid,box=vp.querySelector('.vpi'),ti=b.closest('.row').querySelector('h3').textContent;
+ box.innerHTML='<div class="vph"><b></b><span>Chargement du lecteur Canal-U…</span><a target="_blank" rel="noopener">Ouvrir sur Canal-U ↗</a></div>';box.querySelector('b').textContent=ti;box.querySelector('a').href=u;
+ const f=document.createElement('iframe');f.title='Vidéo : '+ti;f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.src=u.replace('/mixtapes-webinar/','/mixtapes-webinar/embed/');box.appendChild(f);
+ vp.classList.add('on');b.setAttribute('aria-expanded','true');b.textContent='Fermer'});
+document.addEventListener('securitypolicyviolation',e=>{if(!/frame/.test(e.effectiveDirective||e.violatedDirective||''))return;document.querySelectorAll('.vpi iframe').forEach(f=>f.remove());document.querySelectorAll('.vph span').forEach(x=>x.textContent='Le lecteur Canal-U ne s’affiche pas dans cet aperçu. Il fonctionne sur la version en ligne.')});
 route();
 }
 navlogo();</script>
