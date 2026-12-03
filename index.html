@@ -309,6 +309,10 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 @media(max-width:700px){.wpan .next{align-items:start}.wpan .next .dt::after{top:auto;bottom:calc(-1*var(--g)/2 - 14px);left:calc(-1*var(--p));right:calc(-1*var(--p));width:auto;height:28px;
  background:radial-gradient(circle at 0 50%,var(--bg) 14px,transparent 14.5px),radial-gradient(circle at 100% 50%,var(--bg) 14px,transparent 14.5px),radial-gradient(circle,var(--bg) 2.6px,transparent 3.1px) left 22px center/12px 12px repeat-x}}
 .vthumb iframe{overflow:hidden}
+.tile.dark .k{min-height:20px;margin-bottom:12px}
+.tile.dark::before{content:"";position:absolute;pointer-events:none;left:-7px;right:-7px;top:48px;height:14px;
+ background:radial-gradient(circle at 7px 50%,var(--bg) 7px,transparent 7.5px),radial-gradient(circle at calc(100% - 7px) 50%,var(--bg) 7px,transparent 7.5px),radial-gradient(circle,color-mix(in srgb,var(--bg) 55%,transparent) 1.6px,transparent 2px) left 26px center/10px 10px repeat-x;
+ -webkit-mask:linear-gradient(90deg,#000 22px,transparent 22px,transparent 26px,#000 26px,#000 calc(100% - 26px),transparent calc(100% - 26px),transparent calc(100% - 22px),#000 calc(100% - 22px))}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
