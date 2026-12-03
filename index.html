@@ -302,6 +302,12 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .wtabs button:hover{color:var(--ink)}.wtabs button:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
 .wpan>.next{margin-top:32px}.wpan>.filters:first-child{border-top:0}
 @media(max-width:520px){.wtabs{gap:20px}}
+.wpan .next{--p:clamp(24px,4vw,48px);--g:clamp(32px,5vw,72px);padding:var(--p);gap:var(--g);align-items:stretch}
+.wpan .next .dt{position:relative;min-width:170px}
+.wpan .next .dt::after{content:"";position:absolute;pointer-events:none;top:calc(-1*var(--p));bottom:calc(-1*var(--p));right:calc(-1*var(--g)/2 - 14px);width:28px;
+ background:radial-gradient(circle at 50% 0,var(--bg) 14px,transparent 14.5px),radial-gradient(circle at 50% 100%,var(--bg) 14px,transparent 14.5px),linear-gradient(#6b6b6b 55%,transparent 0) center top 20px/2px 11px repeat-y}
+@media(max-width:700px){.wpan .next{align-items:start}.wpan .next .dt::after{top:auto;bottom:calc(-1*var(--g)/2 - 14px);left:calc(-1*var(--p));right:calc(-1*var(--p));width:auto;height:28px;
+ background:radial-gradient(circle at 0 50%,var(--bg) 14px,transparent 14.5px),radial-gradient(circle at 100% 50%,var(--bg) 14px,transparent 14.5px),linear-gradient(90deg,#6b6b6b 55%,transparent 0) left 20px center/11px 2px repeat-x}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
