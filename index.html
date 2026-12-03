@@ -667,7 +667,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(
  document.querySelectorAll('.vp.on').forEach(v=>{v.classList.remove('on');const o=v.closest('.row').querySelector('[data-vid]');o.setAttribute('aria-expanded','false');o.textContent='▶ Regarder';setTimeout(()=>{if(!v.classList.contains('on'))v.querySelector('.vpi').innerHTML=''},460)});
  if(!open)return;const u=b.dataset.vid,box=vp.querySelector('.vpi'),ti=b.closest('.row').querySelector('h3').textContent;
  box.innerHTML='<div class="vph"><b></b><span>Emplacement du lecteur Canal-U (maquette). La vidéo se lira ici.</span><a target="_blank" rel="noopener">Ouvrir sur Canal-U ↗</a></div>';box.querySelector('b').textContent=ti;box.querySelector('a').href=u;
+ const id=CUID[u.split('/').pop()];if(id){box.querySelector('span').textContent='Chargement du lecteur Canal-U…';const f=document.createElement('iframe');f.title='Vidéo : '+ti;f.allowFullscreen=true;f.src='https://www.canal-u.tv/chaines/mixtapes-webinar/embed/'+id+'?t=0';box.appendChild(f)}
  vp.classList.add('on');b.setAttribute('aria-expanded','true');b.textContent='Fermer'});
+const CUID={'complex-tastes-what-they-are-and-why-they-matter':183287};
 document.addEventListener('securitypolicyviolation',e=>{if(!/frame/.test(e.effectiveDirective||e.violatedDirective||''))return;document.querySelectorAll('.vpi iframe').forEach(f=>f.remove());document.querySelectorAll('.vph span').forEach(x=>x.textContent='Le lecteur Canal-U ne s’affiche pas dans cet aperçu. Il fonctionne sur la version en ligne.')});
 route();
 }
