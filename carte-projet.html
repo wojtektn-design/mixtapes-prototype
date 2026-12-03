@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Carte projet Mixtapes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Carte projet isolée du prototype Mixtapes (page Recherche). Mêmes styles que le prototype. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2efe9);--soft:light-dark(#5c5c5c,#a9a49c);--panel:light-dark(#f6f4f0,#1b1a19);--coral:#ff5928;--black:#141414}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+.stage{min-height:100vh;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;align-content:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px}
+
+/* la carte */
+.prj{display:grid;grid-template-rows:auto auto;width:min(100%,368px);border-radius:20px;overflow:hidden;background:var(--panel);color:inherit;text-decoration:none;transition:transform .3s}
+.prj:hover{transform:translateY(-4px)}
+.prj .art{position:relative;aspect-ratio:16/9}
+.prj .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s}
+.prj:hover .art svg{transform:scale(1.06)}
+.prj .b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px}
+.prj h3{margin:0;font:700 26px/1.1 Figtree,sans-serif;letter-spacing:-.02em}
+.prj p{margin:0;color:var(--soft);font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.head h3{min-width:0}
+.date{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--soft)}
+.date.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:99px;background:var(--bg);font-size:13px;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--black);color:#fff}
+.badge.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+@media(prefers-reduced-motion:reduce){.prj,.prj .art svg{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="stage">
+<a class="prj" href="#">
+  <div class="art"><svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="480" height="270" fill="#f1dfb8"></rect><circle cx="-14" cy="140" r="78" fill="#ff5928" style="mix-blend-mode:multiply"></circle><circle cx="98" cy="140" r="78" fill="#f0b323" style="mix-blend-mode:multiply"></circle><circle cx="210" cy="140" r="78" fill="#ff5928" style="mix-blend-mode:multiply"></circle><circle cx="322" cy="140" r="78" fill="#f0b323" style="mix-blend-mode:multiply"></circle><circle cx="434" cy="140" r="78" fill="#ff5928" style="mix-blend-mode:multiply"></circle><circle cx="546" cy="140" r="78" fill="#f0b323" style="mix-blend-mode:multiply"></circle><text x="240" y="158" font-family="Figtree,sans-serif" font-size="58" fill="#141414" font-weight="700" text-anchor="middle" letter-spacing="-1">DROM’N BASS</text><rect x="24" y="20" width="114" height="22" rx="4" fill="none" stroke="#141414" stroke-width="1.5" transform="skewX(-12)" transform-origin="81 31"></rect><text x="81" y="36" font-family="Figtree,sans-serif" font-size="12" fill="#141414" font-weight="700" font-style="italic" text-anchor="middle">Mixtapes Project</text></svg></div>
+  <div class="b">
+   <div class="head"><h3>Drom’n Bass</h3><span class="date">2024 – Auj.</span></div>
+    <p>Comprendre l’écoute des répertoires des départements et régions d’outre‑mer et leur diffusion géographique.</p>
+    <div class="chips"><span class="tag">Territoires de l’écoute</span></div>
+  </div>
+</a>
+<a class="prj" href="#">
+  <div class="art"><svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="480" height="270" fill="#003df1"></rect><clipPath id="a0_3"><rect y="78" width="480" height="86"></rect></clipPath><clipPath id="b0_3"><path d="M0 0H480V78H0zM0 164H480V270H0z"></path></clipPath><rect y="78" width="480" height="86" fill="#fff"></rect><text x="494" y="258" text-anchor="end" font-family="Figtree,sans-serif" font-weight="700" font-size="300" letter-spacing="-12" fill="#fff" clip-path="url(#b0_3)">03</text><text x="494" y="258" text-anchor="end" font-family="Figtree,sans-serif" font-weight="700" font-size="300" letter-spacing="-12" fill="#9db3ff" clip-path="url(#a0_3)">03</text><rect class="pill" x="20" y="26" width="108.0" height="30" rx="15" fill="none" stroke="#fff" stroke-width="2"></rect><text x="34" y="47" font-family="Figtree,sans-serif" font-size="16" fill="#fff" font-weight="700">RECORDS</text><text x="22" y="246" font-family="Figtree,sans-serif" font-size="13" fill="#fff" font-weight="700" letter-spacing="1.5">PROJET</text><text x="22" y="226" font-family="Figtree,sans-serif" font-size="13" fill="#fff" font-weight="700" letter-spacing="1.5">MIXTAPES</text></svg></div>
+  <div class="b">
+   <div class="head"><h3>RECORDS</h3><span class="date">2020 – 2025</span></div>
+    <p>Une enquête qui croise questionnaire, entretiens et historiques d’écoute Deezer d’auditeurs volontaires en France.</p>
+    <div class="chips"><span class="tag">Méthodes mixtes</span></div>
+  </div>
+</a>
+</div>
+
+</body>
+</html>

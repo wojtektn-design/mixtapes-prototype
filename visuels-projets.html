@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Mixtapes visuels projets</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Caveat:wght@700&display=swap">
+<style>
+:root{--bg:#ffffff;--ink:#141414;--soft:#6b665e;--line:#e4e0d8;--panel:#f4f2ee;--blue:#003df1;--fil:#ff5928;color-scheme:light}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+h1{font:700 clamp(30px,4vw,44px)/1.1 Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.intro{max-width:46em;color:var(--soft);margin:0}
+.opt{margin-top:56px;border-top:1.5px solid var(--ink);padding-top:20px}
+.opt>header{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.num{font:700 15px Figtree;background:var(--ink);color:#fff;border-radius:999px;padding:4px 12px}
+.opt h2{font:700 22px/1.2 Figtree;margin:0}
+.why{color:var(--soft);max-width:48em;margin:0 0 24px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:20px;overflow:hidden;min-width:0}
+.art{aspect-ratio:16/9;position:relative;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.b{padding:16px 20px 20px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft)}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 12px Figtree;background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--fil)}
+.card h3{font:700 22px/1.15 Figtree;letter-spacing:-.01em;margin:10px 0 0}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Visuels des cartes projet</h1>
+<p class="intro">Les sept gabarits retenus pour les visuels des cartes projet, montrés sur trois projets. Ils gardent leur numéro d’origine. Tous utilisent les couleurs du logo et le nom du projet, sans dates ni statut.</p>
+<div id="out"></div>
+</div>
+<script>
+const PR=[['Melodynamics','2024 – 2027','En cours',3,'#ff5928'],['Drom’n Bass','2024 – 2026','En cours',7,'#003df1'],['RECORDS','2020 – 2025','Terminé',11,'#141414']];
+const rng=s=>{let x=(s*99991)%2147483647||7;return()=>(x=x*16807%2147483647)/2147483647};
+const W=480,H=270,B='#003df1',O='#ff5928',K='#141414',Wh='#ecebf2',Y='#f0b323',P='#f4f2ee';
+const svg=(bg,inner)=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="${bg}"/>${inner}</svg>`;
+// 1 nuage
+const v1=(p)=>{const r=rng(p[3]*7+1),pts=[];let g=0;while(pts.length<34&&g++<2000){const x=30+r()*420,y=24+r()*222;if(pts.every(q=>Math.hypot(q[0]-x,q[1]-y)>26))pts.push([x,y,r()<.5?Wh:Y,r()<.45?.45+r()*.2:.95])}
+ let ln='',cur=(r()*pts.length)|0,seen=[cur];for(let k=0;k<5;k++){let best=-1,bd=1e9;pts.forEach((q,i)=>{if(seen.includes(i))return;const d=Math.hypot(q[0]-pts[cur][0],q[1]-pts[cur][1]);if(d>50&&d<bd){bd=d;best=i}});if(best<0)break;ln+=`<line x1="${pts[cur][0].toFixed(0)}" y1="${pts[cur][1].toFixed(0)}" x2="${pts[best][0].toFixed(0)}" y2="${pts[best][1].toFixed(0)}" stroke="#fff" stroke-width="1.6" opacity=".8"/>`;seen.push(best);if(r()<.6)cur=best}
+ return svg(B,ln+pts.map((q,i)=>`<circle cx="${q[0].toFixed(0)}" cy="${q[1].toFixed(0)}" r="8" fill="${q[2]}" opacity="${seen.includes(i)?1:q[3].toFixed(2)}"/>`).join(''))};
+// 2 typo
+const v2=(p)=>{const bg=p[4],n=p[0].toUpperCase(),fs=Math.min(190,760/n.length*1.9);return svg(bg,`<text x="-8" y="${H-34}" font-family="Figtree,sans-serif" font-weight="700" font-size="${fs.toFixed(0)}" letter-spacing="-6" fill="#fff">${n}</text><circle cx="${W-36}" cy="34" r="9" fill="${bg===O?'#fff':O}"/>`)};
+// 3 sillons
+const v3=(p)=>{const r=rng(p[3]*5+2),cx=[W*.78,W*.2,W*.5][p[3]%3]+r()*30,cy=[H*1.05,H*.1,H*1.2][p[3]%3],c=p[4]===K?B:p[4],st=11+((r()*4)|0);let o='';for(let i=1;i<26;i++){const hot=i===6+((r()*5)|0);o+=`<circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="${i*st}" fill="none" stroke="${hot?(c===O?B:O):c}" stroke-width="${hot?5:2.2}" opacity="${hot?1:(.25+.6*(1-i/26)).toFixed(2)}"/>`}
+ return svg(P,o+`<circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="${(st*.55).toFixed(0)}" fill="${K}"/>`)};
+// 4 une figure par projet
+const v4=(p,i)=>{let o='';
+ if(i===0){[[.42,.25],[.5,.35],[.58,.5],[.66,1],[.74,.35]].forEach(([b,op],k)=>{let d='';for(let x=0;x<=1.001;x+=.02)d+=(x?'L':'M')+(40+x*400).toFixed(0)+' '+(230-Math.pow(x,b)*(110+k*22)).toFixed(0);o+=`<path d="${d}" fill="none" stroke="${k===3?O:B}" stroke-width="${k===3?5:2.4}" opacity="${op}" stroke-linecap="round"/>`});o+=`<circle cx="440" cy="${230-176}" r="8" fill="${O}"/><path d="M40 40V230H450" fill="none" stroke="${K}" stroke-width="2"/>`}
+ if(i===1){const hub=[150,90],isl=[[330,60],[385,150],[300,205],[90,215],[420,235]];isl.forEach(([x,y],k)=>{const mx=(hub[0]+x)/2,my=(hub[1]+y)/2-50;o+=`<path d="M${hub[0]} ${hub[1]}Q${mx} ${my} ${x} ${y}" fill="none" stroke="${B}" stroke-width="2.4" opacity="${k===1?1:.4}"/><circle cx="${x}" cy="${y}" r="${k===1?13:9}" fill="${k===1?O:B}"/>`});o+=`<circle cx="${hub[0]}" cy="${hub[1]}" r="26" fill="${K}"/>`}
+ if(i===2){for(let k=0;k<17;k++)o+=`<rect x="${44+k*24}" y="48" width="14" height="14" rx="3" fill="${B}" opacity="${[2,5,6,11,14].includes(k)?1:.25}"/>`;
+  let d='';for(let x=0;x<=400;x+=6)d+=(x?'L':'M')+(44+x)+' '+(135+Math.sin(x/17)*18*Math.sin(x/90+1)).toFixed(1);o+=`<path d="${d}" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/>`;
+  const r=rng(5);for(let k=0;k<40;k++)o+=`<circle cx="${48+k*10}" cy="${(205+(r()-.5)*26).toFixed(0)}" r="3.4" fill="${K}" opacity="${(.3+r()*.7).toFixed(2)}"/>`}
+ return svg(P,o)};
+const card=(p,art)=>`<div class="card"><div class="art">${art}</div><div class="b"><div class="meta"><span class="badge">${p[2]==='En cours'?'<i></i>':''}${p[2]}</span><span>${p[1]}</span></div><h3>${p[0]}</h3></div></div>`;
+const OPT=[
+ ['1','Le nuage de points','Chaque projet reçoit un fragment du nuage de l’accueil : points blancs et jaunes sur le bleu, quelques liaisons. Un seul langage graphique pour tout le site, et chaque carte est différente.',v1],
+ ['2','Le nom en affiche','Pas d’illustration : le nom du projet, très grand et rogné, sur un aplat bleu, orange ou noir. Net, graphique, et le nom se lit de loin.',v2],
+ ['3','Les sillons','Des cercles concentriques comme les sillons d’un disque, cadrés différemment pour chaque projet, avec un sillon accentué. Calme et abstrait.',v3],
+ ['4','Une figure par projet','Un petit schéma qui dit de quoi parle le projet : courbes de découverte pour Melodynamics, îles reliées pour Drom’n Bass, trois sources superposées pour RECORDS. Le plus parlant, mais un dessin à créer par projet.',v4]];
+
+const C='#f1dfb8',PROG=[.7,.95,1];
+const F='font-family="Figtree,sans-serif"';
+// 5 étiquette de cassette, vue de face
+const v5=(p,i)=>{const c=p[4],a=[O,B,K][(i+1)%3]===c?Y:[O,B,K][(i+1)%3],r=rng(p[3]);let o=`<rect x="22" y="16" width="436" height="238" rx="16" fill="${C}"/>`;
+ o+=`<rect x="46" y="34" width="388" height="150" rx="8" fill="#fff"/>`;
+ const st=[[a,14],[Y===a?B:Y,6],[c===K?O:K,3]];let y=34;o+=`<clipPath id="k${i}"><rect x="46" y="34" width="388" height="150" rx="8"/></clipPath><g clip-path="url(#k${i})">`;st.forEach(([col,h])=>{o+=`<rect x="46" y="${y}" width="388" height="${h}" fill="${col}"/>`;y+=h+3});o+='</g>';
+ o+=`<rect x="60" y="74" width="26" height="26" rx="5" fill="${K}"/><text x="73" y="94" text-anchor="middle" ${F} font-weight="700" font-size="19" fill="#fff">A</text>`;
+ o+=`<text x="98" y="97" font-family="Caveat,cursive" font-weight="700" font-size="34" fill="${B}" transform="rotate(-1.5 98 97)">${p[0]}</text><path d="M98 104H418" stroke="${K}" stroke-width="1" opacity=".25"/>`;
+ o+=`<text x="418" y="92" text-anchor="end" ${F} font-weight="600" font-size="12" fill="${K}" opacity=".6">${p[1].replace(' – ','–')}</text>`;
+ const pr=PROG[i],r1=14+(1-pr)*12,r2=14+pr*12;
+ o+=`<rect x="150" y="116" width="180" height="56" rx="28" fill="${K}"/><circle cx="196" cy="144" r="${r1.toFixed(1)}" fill="#6b4a2f"/><circle cx="284" cy="144" r="${r2.toFixed(1)}" fill="#6b4a2f"/>`;
+ [196,284].forEach(x=>{o+=`<circle cx="${x}" cy="144" r="11" fill="#fff"/><circle cx="${x}" cy="144" r="7.5" fill="none" stroke="${K}" stroke-width="4" stroke-dasharray="3 4.85"/>`});
+ o+=`<path d="M112 254l14-52h228l14 52z" fill="#e7dfcb"/><circle cx="176" cy="232" r="7" fill="${K}"/><circle cx="304" cy="232" r="7" fill="${K}"/><rect x="226" y="224" width="28" height="14" rx="3" fill="${K}"/>`;
+ [[36,30],[444,30],[36,240],[444,240]].forEach(([x,yy])=>o+=`<circle cx="${x}" cy="${yy}" r="4" fill="none" stroke="${K}" stroke-width="1.5" opacity=".5"/>`);
+ return svg(c,o)};
+// 6 jaquette à bandes
+const v6=(p,i)=>{const bg=[C,B,K][i],cols=bg===C?[B,O,Y,K]:bg===B?['#fff',Y,O,K]:[O,Y,'#fff',B],bx=[250,170,300][i],up=i!==1,tx=bg===C?K:'#fff';let o='';
+ cols.forEach((c,k)=>{const y=150+k*17,dx=k*17*(up?1:-1);o+=`<path d="M-10 ${y}H${bx+dx}L${bx+dx+ (up?1:1)*260} ${y+(up?-260:260)}" fill="none" stroke="${c}" stroke-width="13"/>`});
+ o+=`<text x="24" y="42" ${F} font-weight="700" font-size="13" letter-spacing="2.5" fill="${tx}">MIXTAPES · C‑60</text><text x="24" y="60" ${F} font-weight="500" font-size="11" letter-spacing="1.5" fill="${tx}" opacity=".7">LOW NOISE</text>`;
+ o+=`<text x="24" y="112" ${F} font-weight="700" font-size="${p[0].length>10?34:40}" letter-spacing="-1" fill="${tx}">${p[0]}</text>`;
+ o+=`<rect x="${W-62}" y="${up?H-58:22}" width="38" height="36" rx="6" fill="none" stroke="${tx}" stroke-width="2"/><text x="${W-43}" y="${up?H-32:48}" text-anchor="middle" ${F} font-weight="700" font-size="20" fill="${tx}">${'ABA'[i]}</text>`;
+ return svg(bg,o)};
+// 7 la pile de tranches
+const v7=(p,i)=>{const hot=[2,4,1][i],r=rng(p[3]+9);let o='';for(let k=0;k<6;k++){const y=12+k*42,x=10+((r()*22)|0),w=430+((r()*24)|0);if(k===hot){const c=p[4]===K?B:p[4];o+=`<rect x="6" y="${y}" width="468" height="36" rx="5" fill="${c}"/><rect x="6" y="${y}" width="40" height="36" rx="5" fill="${K}"/><text x="26" y="${y+25}" text-anchor="middle" ${F} font-weight="700" font-size="18" fill="#fff">A</text><text x="60" y="${y+25}" ${F} font-weight="700" font-size="19" letter-spacing=".5" fill="#fff">${p[0].toUpperCase()}</text><text x="462" y="${y+24}" text-anchor="end" ${F} font-weight="600" font-size="13" fill="#fff" opacity=".85">${p[1].replace(' – ','–')}</text>`}
+  else{const acc=[B,O,Y,K][(k+i)%4];o+=`<rect x="${x}" y="${y}" width="${w}" height="36" rx="5" fill="#fff"/><rect x="${x}" y="${y}" width="${w}" height="36" rx="5" fill="none" stroke="${K}" stroke-width="1" opacity=".15"/><rect x="${x+10}" y="${y+8}" width="${24+((r()*30)|0)}" height="20" rx="3" fill="${acc}"/><path d="M${x+80} ${y+15}H${x+80+120+((r()*160)|0)}M${x+80} ${y+23}H${x+80+60+((r()*120)|0)}" stroke="${K}" stroke-width="2.5" stroke-linecap="round" opacity=".18"/>`}}
+ return svg(P,o)};
+// 8 les bobines : la bande avance avec le projet
+const v8=(p,i)=>{const c=p[4],pr=PROG[i],r1=34+(1-pr)*62,r2=34+pr*62,cy=128;let o=`<rect x="20" y="22" width="440" height="212" rx="106" fill="${K}"/>`;
+ o+=`<circle cx="136" cy="${cy}" r="${r1.toFixed(0)}" fill="#7a5433"/><circle cx="344" cy="${cy}" r="${r2.toFixed(0)}" fill="#7a5433"/>`;
+ [136,344].forEach((x,k)=>{o+=`<circle cx="${x}" cy="${cy}" r="30" fill="${C}"/><circle cx="${x}" cy="${cy}" r="21" fill="none" stroke="${K}" stroke-width="9" stroke-dasharray="9 13" transform="rotate(${k*20+i*15} ${x} ${cy})"/><circle cx="${x}" cy="${cy}" r="6" fill="${K}"/>`});
+ for(let k=0;k<=20;k++)o+=`<path d="M${140+k*10} 248v${k%5?6:11}" stroke="#fff" stroke-width="1.6" opacity=".8"/>`;
+ o+=`<path d="M${140+pr*200} 244l-5-8h10z" fill="${c===O?'#fff':O}"/>`;
+ return svg(c===K?B:c,o)};
+OPT.unshift(
+ ['5','L’étiquette de cassette','La cassette vue de face, comme sur une étagère : bandes de couleur, face A, le nom écrit à la main sur l’étiquette. Les bobines indiquent l’avancement du projet.',v5],
+ ['6','La jaquette à bandes','Les bandes parallèles qui tournent à 45°, typiques des jaquettes des années 70 et 80, avec les mentions d’époque (C‑60, Low Noise, face A ou B).',v6],
+ ['7','La pile de cassettes','Une pile de tranches, comme une collection rangée : celle du projet ressort en couleur avec son nom et ses dates.',v7],
+ ['8','Les bobines','Gros plan sur la fenêtre de la cassette. La bande passe de la bobine gauche à la droite à mesure que le projet avance : un projet terminé a tout rembobiné à droite.',v8]);
+
+const LB='#9db3ff',up=p=>p[0].toUpperCase(),yy=p=>p[1].replace(' – ','–'),num=(p,i)=>p[6]||String(i+1).padStart(2,'0'),fit=(n,w,m,k=.62)=>Math.min(m,w/(n.length*k)).toFixed(0);
+const T=(x,y,t,sz,fill,o='')=>`<text x="${x}" y="${y}" ${F} font-size="${sz}" fill="${fill}" ${o}>${t}</text>`;
+// 9 cercles qui se chevauchent
+const v9=(p,i)=>{const [c1,c2]=[[O,Y],[B,LB],[Y,O]][i],r=[78,70,92][i],st=[112,96,128][i],cy=[140,143,138][i];let o='';for(let k=0;k<6;k++)o+=`<circle cx="${-14+k*st}" cy="${cy}" r="${r}" fill="${k%2?c2:c1}" style="mix-blend-mode:multiply"/>`;
+ o+=T(240,cy+18,up(p),fit(p[0],400,58),i===1?'#fff':K,'font-weight="700" text-anchor="middle" letter-spacing="-1"');
+ o+=`<rect x="24" y="20" width="114" height="22" rx="4" fill="none" stroke="${K}" stroke-width="1.5" transform="skewX(-12)" transform-origin="81 31"/>`+T(81,36,'Mixtapes Project',12,K,'font-weight="700" font-style="italic" text-anchor="middle"');
+ return svg(C,o)};
+// 10 le grand chiffre
+const v10=(p,i)=>{const bg=[B,O,K][i],mix=[LB,'#ffc2ad','#b9b9b9'][i],n=num(p,i),tx=`x="${W+14}" y="258" text-anchor="end" ${F} font-weight="700" font-size="300" letter-spacing="-12"`;
+ let o=`<clipPath id="a${i}"><rect y="78" width="${W}" height="86"/></clipPath><clipPath id="b${i}"><path d="M0 0H${W}V78H0zM0 164H${W}V${H}H0z"/></clipPath><rect y="78" width="${W}" height="86" fill="#fff"/><text ${tx} fill="#fff" clip-path="url(#b${i})">${n}</text><text ${tx} fill="${mix}" clip-path="url(#a${i})">${n}</text>`;
+ o+=`<rect class="pill" x="20" y="26" width="${p[0].length*9+28}" height="30" rx="15" fill="none" stroke="#fff" stroke-width="2"/>`+T(34,47,p[0],16,'#fff','font-weight="700"');
+ o+=T(22,246,'PROJET',13,'#fff','font-weight="700" letter-spacing="1.5"')+T(22,226,'MIXTAPES',13,'#fff','font-weight="700" letter-spacing="1.5"');
+ return svg(bg,o)};
+// 11 bobines concentriques
+const v11=(p,i)=>{const bg=[B,O,K][i],cx=[[150,372],[110,330],[200,430]][i];let o=`<rect y="186" width="${W}" height="84" fill="${C}"/>`;
+ cx.forEach(x=>{for(let k=0;k<6;k++)o+=`<circle cx="${x}" cy="94" r="${12+k*13}" fill="none" stroke="${C}" stroke-width="6"/>`;o+=`<circle cx="${x}" cy="94" r="5" fill="${C}"/>`});
+ o+=T(24,244,up(p),fit(p[0],300,44),bg,'font-weight="700" letter-spacing="1"')+T(456,212,yy(p),15,K,'font-weight="600" text-anchor="end" letter-spacing="1"')+T(456,244,p[2].toUpperCase(),11,K,'font-weight="700" text-anchor="end" letter-spacing="1.5" opacity=".6"');
+ return svg(bg,`<clipPath id="c${i}"><rect width="${W}" height="186"/></clipPath><g clip-path="url(#c${i})">${o.split('<circle').slice(1).map(x=>'<circle'+x.split('<text')[0]).join('')}</g>`+o.split('<circle')[0]+'<text'+o.split('<text').slice(1).join('<text'))};
+// 12 bandes courbes
+const v12=(p,i)=>{const bg=[K,C,B][i],cols=[[O,'#fff',O],[B,O,Y],['#fff',O,Y]][i],tx=[C,K,'#fff'][i],cx=140,cy=168;let g='';
+ cols.forEach((c,k)=>{const r=58+k*30;g+=`<path d="M${cx} ${cy+r}A${r} ${r} 0 0 1 ${cx} ${cy-r}H520" fill="none" stroke="${c}" stroke-width="24"/>`});
+ g+=`<circle cx="${cx}" cy="${cy}" r="27" fill="${cols[1]===O?Y:O}"/>`;
+ const m=i===1;let o=`<g ${m?`transform="translate(${W} 0) scale(-1 1)"`:''}>${g}</g>`;
+ o+=T(m?24:456,246,up(p),fit(p[0],250,62),tx,`font-weight="700" letter-spacing="-1" text-anchor="${m?'start':'end'}"`);
+ return svg(bg,o)};
+// 13 cadre et damier
+const v13=(p,i)=>{const c=[O,B,Y][i],ink=i===2?K:'#fff';let o=T(22,40,p[0],28,'#fff','font-weight="700" letter-spacing="-.5"')+`<rect x="${W-70}" y="18" width="48" height="26" fill="none" stroke="${c}" stroke-width="2"/>`+T(W-46,37,'A',17,c,'font-weight="700" text-anchor="middle"');
+ o+=`<rect x="14" y="56" width="452" height="146" fill="${c}"/><rect x="56" y="76" width="368" height="100" rx="12" fill="none" stroke="${C}" stroke-width="3"/><rect x="92" y="92" width="296" height="68" rx="6" fill="${K}"/>`;
+ o+=T(110,120,'MIXTAPES',12,C,'font-weight="600" letter-spacing="1"')+T(110,138,'PROJET DE RECHERCHE',12,C,'font-weight="600" letter-spacing="1"')+T(372,145,num(p,i),54,c,'font-weight="700" text-anchor="end" letter-spacing="-2"');
+ for(let j=0;j<4;j++)for(let k=0;k<31;k++)if((k+j)%2===0)o+=`<rect x="${14+k*14.6}" y="${206+j*15}" width="14.6" height="${13-j*3.2}" fill="${c}"/>`;
+ return svg(K,o)};
+// 14 grille en perspective
+const v14=(p,i)=>{const bg=[B,O,K][i],ln=[LB,C,B][i],hz=128;let o=T(22,34,p[0].toLowerCase(),27,'#fff','font-weight="700" letter-spacing="-1"');
+ let g='';for(let x=0;x<=W;x+=24)g+=`M${x} 0V${hz}`;for(let y=2;y<hz;y+=18)g+=`M0 ${y}H${W}`;for(let x=-560;x<=1040;x+=64)g+=`M240 ${hz}L${x} ${H}`;for(let k=0;k<=9;k++)g+=`M0 ${(hz+142*Math.pow(k/9,1.8)).toFixed(1)}H${W}`;
+ o=`<path d="${g}" fill="none" stroke="${ln}" stroke-width="1.3" opacity=".85"/><linearGradient id="h${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg}" stop-opacity=".9"/><stop offset=".6" stop-color="${bg}" stop-opacity=".75"/><stop offset="1" stop-color="${bg}" stop-opacity="0"/></linearGradient><rect width="${W}" height="76" fill="url(#h${i})"/>`+o;
+ const pr=PROG[i],tr=[20+(1-pr)*26,20+pr*26];
+ o+=`<clipPath id="w${i}"><rect x="146" y="102" width="188" height="56" rx="28"/></clipPath><rect x="146" y="102" width="188" height="56" rx="28" fill="${K}" stroke="${ln}" stroke-width="1.5"/><g clip-path="url(#w${i})">`;
+ [176,304].forEach((x,k)=>o+=`<circle cx="${x}" cy="130" r="${tr[k].toFixed(1)}" fill="#5a4634"/>`);
+ o+=`</g><rect x="214" y="116" width="52" height="28" rx="3" fill="none" stroke="${C}" stroke-width="1.2" opacity=".55"/>`;
+ [176,304].forEach((x,k)=>{o+=`<circle cx="${x}" cy="130" r="16" fill="${C}"/><circle cx="${x}" cy="130" r="8.5" fill="${K}"/>`;for(let t=0;t<6;t++)o+=`<rect x="${x-1.6}" y="${130-9.5}" width="3.2" height="5" fill="${C}" transform="rotate(${t*60+k*30} ${x} 130)"/>`});
+ o+=`<rect x="40" y="196" width="400" height="36" fill="${K}"/>`+T(240,220,'PROJET DE RECHERCHE',14,'#fff','font-weight="700" text-anchor="middle" letter-spacing="3"');
+ return svg(bg,o)};
+OPT.unshift(
+ ['9','Les cercles qui se chevauchent','Une frise de disques dont les couleurs se mélangent là où ils se recouvrent, le nom en capitales par-dessus. Gai, très lisible, immédiatement « années 70 ».',v9],
+ ['10','Le grand chiffre','Deux chiffres géants traversés par une bande claire : le numéro du projet dans la collection, à la place du « 60 » des cassettes.',v10],
+ ['11','Les bobines concentriques','Deux cibles de cercles fins, comme des bobines vues de face, et le nom dans un bandeau crème en bas.',v11],
+ ['12','Les bandes courbes','Trois bandes épaisses qui s’enroulent autour d’un point puis filent à l’horizontale, comme une bande qui sort de la bobine.',v12],
+ ['13','Le cadre et le damier','Un aplat de couleur, un cartouche encadré façon étiquette technique, et un damier qui s’éteint en bas.',v13],
+ ['14','La grille en perspective','La grille qui fuit vers l’horizon des cassettes informatiques des années 80, avec une étiquette noire en bandeau.',v14]);
+{const KEEP=['9','10','12','13','14','6','2'];const o=KEEP.map(n=>OPT.find(x=>x[0]===n));OPT.length=0;OPT.push(...o)}
+document.getElementById('out').innerHTML=OPT.map(([n,t,w,f])=>`<section class="opt"><header><span class="num">${n}</span><h2>${t}</h2></header><p class="why">${w}</p><div class="grid">${PR.map((p,i)=>card(p,f(p,i))).join('')}</div></section>`).join('');
+const fitPills=()=>document.querySelectorAll('rect.pill').forEach(r=>{const t=r.nextElementSibling,b=t.getBBox();r.setAttribute('width',(b.width+28).toFixed(1))});
+fitPills();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitPills);
+</script>
+
+</body>
+</html>
