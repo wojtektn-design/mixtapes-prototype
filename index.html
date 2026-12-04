@@ -437,6 +437,7 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .head>a:hover{background:var(--ink);color:var(--bg);box-shadow:none}
 .head>a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .bkb{height:36px;padding:0 16px 0 11px;gap:8px}
+.head>a{padding:0 12px 0 16px;gap:6px}
 @media(prefers-reduced-motion:reduce){.btn .arw,.head>a .arw{transition:none}}
 @media(prefers-reduced-motion:reduce){.pmini,.pmini .art svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
@@ -867,7 +868,7 @@ addEventListener('hashchange',()=>{if(GOPU==null||location.hash!=='#publications
   r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
  setTimeout(go,120)});
 (()=>{const SV={'→':'<svg class="arw r" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>','↗':'<svg class="arw ne" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>'};
-const deco=()=>document.querySelectorAll('.btn:not([data-arw]),.head>a:not([data-arw])').forEach(a=>{a.dataset.arw=1;let n=a.lastChild;while(n&&n.nodeType===3&&!n.textContent.trim())n=n.previousSibling;if(!n||n.nodeType!==3)return;const m=n.textContent.match(/\s*([→↗])\s*$/);if(!m)return;n.textContent=n.textContent.slice(0,m.index);a.insertAdjacentHTML('beforeend',SV[m[1]])});
+const deco=()=>document.querySelectorAll('.btn:not([data-arw]),.head>a:not([data-arw])').forEach(a=>{a.dataset.arw=1;let n=a.lastChild;while(n&&n.nodeType===3&&!n.textContent.trim())n=n.previousSibling;if(!n||n.nodeType!==3)return;const m=n.textContent.match(/\s*([→↗])\s*$/);if(!m)return;n.textContent=n.textContent.slice(0,m.index);a.insertAdjacentHTML('beforeend',a.matches('.head>a')&&m[1]==='→'?'<svg class="arw r" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>':SV[m[1]])});
 deco();new MutationObserver(deco).observe(document.body,{childList:true,subtree:true})})();
 route();
 }
