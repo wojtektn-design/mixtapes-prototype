@@ -614,7 +614,7 @@ pages.labo=()=>({html:`<header class="themes wrap band"><div class="in">
 
 pages.personne=id=>{const q=P(id);if(!q)return pages.labo();const prj=PR.filter(p=>p.team.includes(id)),pubs=PU.filter(u=>u.au.includes(id)),ses=SE.filter(s=>s.pid===id);const c=COLS[q.i%COLS.length];
  return {html:`<section class="wrap band"><div class="in">
- <div class="crumb"><a href="#labo">Le labo</a> / ${esc(q.n)}</div>
+ <div class="crumb" style="margin-bottom:40px"><a href="#labo">Le labo</a> / ${esc(q.n)}</div>
  <div class="cols" style="align-items:start">
   <div style="display:grid;gap:20px"><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><span class="av" style="width:128px;height:128px;border-radius:50%;overflow:hidden;position:relative;flex:none">${avatar(q)}</span><div class="phn"><span class="badge">${ROLE[q.r]}</span><h1 style="font-size:clamp(40px,5.4vw,68px);margin-top:12px">${esc(q.n)}</h1></div></div>
   ${q.t?`<p style="margin:0;font-weight:600;font-size:18px">${esc(cap(q.t))}</p>`:''}<p class="bio">${esc(q.b)}</p>${note('Titre et bio reprennent le site actuel, reformulés : le texte exact reste à recoller. La photo sera reprise telle quelle.')}
