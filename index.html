@@ -888,6 +888,8 @@ const deco=()=>document.querySelectorAll('.btn:not([data-arw]),.head>a:not([data
 deco();new MutationObserver(deco).observe(document.body,{childList:true,subtree:true})})();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-goth]');if(a){state.theme=a.dataset.goth;state.status='tous'}
  const b=e.target.closest('[data-gopth]');if(b){e.preventDefault();state.pth=b.dataset.gopth;state.pq='';if(location.hash==='#publications')route();else location.hash='publications';scrollTo({top:0})}},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('[data-goth],[data-gopth],[data-gopu],[data-th]'))return;
+ const h=a.getAttribute('href');if(h===location.hash||h==='#')return;Object.assign(state,{wtab:'av',theme:'',status:'tous',ptype:'Tous',pth:'',pq:'',sea:'',role:'m'})},true);
 route();
 }
 navlogo();</script>
