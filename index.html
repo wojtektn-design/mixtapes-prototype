@@ -346,6 +346,8 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .pmini{grid-template-columns:184px minmax(0,1fr)}.pmini .art{aspect-ratio:auto;min-height:104px}
 @media(max-width:520px){.pmini{grid-template-columns:132px minmax(0,1fr)}}
 .tile.tk{cursor:pointer}
+.pminis{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important}
+.pmini{display:block!important}.pmini .art{aspect-ratio:16/9!important;min-height:0!important}
 @media(prefers-reduced-motion:reduce){.pmini,.pmini .art svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -612,7 +614,7 @@ pages.personne=id=>{const q=P(id);if(!q)return pages.labo();const prj=PR.filter(
   ${q.u?`<div class="ctas"><a class="btn ghost" href="${q.u}" target="_blank" rel="noopener">En savoir plus ↗</a></div>`:''}</div>
   <aside class="mix" aria-label="Sa mixtape"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:${c}">Sa mixtape</b><span style="font-size:14px;color:#c9c4bb">sur Deezer</span></div>${DZ_OK&&dzId(q.mx,q.id)?`<iframe class="dz" title="Mixtape de ${esc(q.n)} sur Deezer" src="https://widget.deezer.com/widget/dark/playlist/${dzId(q.mx,q.id)}" allow="encrypted-media; clipboard-write" loading="lazy"></iframe>`:`<div class="wave">${bars(c,q.i*7+3,'#141414').replace(/fill="#141414" opacity/g,'fill="'+c+'" opacity')}</div><a class="btn" href="${q.mx}" target="_blank" rel="noopener" style="background:${c};color:#fff;justify-self:start">▶ Écouter la mixtape de ${esc(q.n.split(' ')[0])}</a>`}</aside>
  </div>
- ${prj.length?`<div class="sec"><h2>Ses projets</h2><div class="pminis">${prj.map(p=>`<a class="pmini" href="#projet-${p.id}"><div class="art">${art(p.c,p.sd)}</div><div class="pt"><h4>${esc(p.k)}</h4><span class="x">${esc(yrs(p))}</span><span class="tag th">${esc(TH[p.th[0]])}</span></div></a>`).join('')}</div></div>`:''}
+ ${prj.length?`<div class="sec"><h2>Ses projets</h2><div class="pminis">${prj.map(p=>`<a class="pmini" href="#projet-${p.id}" aria-label="${esc(p.k)}" title="${esc(p.k)} · ${esc(yrs(p))}"><div class="art">${art(p.c,p.sd)}</div></a>`).join('')}</div></div>`:''}
  <div class="cols sec">
   <div><h2>Ses publications</h2>${pubs.length?pubs.map(u=>mini(u.y,u.ti,'#publications',u.t)).join(''):'<p style="color:var(--soft)">Aucune publication reliée pour l’instant.</p>'}</div>
   <div><h2>Au webinaire</h2>${ses.length?ses.map(s=>mini(fd(s.d).slice(-4),s.ti,'#seminaire',s.d>=TODAY?'À venir':'Passée')).join(''):'<p style="color:var(--soft)">Aucune séance reliée pour l’instant.</p>'}</div>
