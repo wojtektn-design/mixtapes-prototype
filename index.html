@@ -549,7 +549,7 @@ pages.recherche=()=>({html:`<section class="wrap band"><div class="in">
 pages.projet=id=>{const p=PR.find(x=>x.id===id);if(!p)return pages.recherche();const i=PR.indexOf(p),nx=PR[(i+1)%PR.length];
  const pubs=PU.filter(u=>u.pr===id),arts=AR.filter(a=>a.pr===id),kids=PR.filter(x=>x.parent===id),par=PR.find(x=>x.id===p.parent);
  return {html:`<header class="fhero wrap band"><div class="in"><div>
- <div class="crumb"><a href="#recherche">Projets</a> / ${esc(p.k)}</div>
+ <div class="crumb" style="margin-bottom:40px"><a href="#recherche">Projets</a> / ${esc(p.k)}</div>
  <div class="chips"><span class="badge${done(p)?'':' live'}" style="background:#fff;color:#141414">${done(p)?'Terminé':'En cours'}</span>${p.th.map(t=>`<a class="tag p th" href="#recherche" data-goth="${t}">${esc(TH[t])}</a>`).join('')}</div>
  <h1 style="font-size:clamp(48px,6.4vw,92px);margin-top:20px;overflow-wrap:anywhere">${esc(p.k)}</h1><p class="lead">${esc(p.x)}</p>
  <div class="facts"><div><span>Dates</span>${esc(p.dt)}</div><div><span>Financement</span>${p.fh}</div><div><span>En collaboration avec</span>${p.wh}</div>${p.site?`<div><span>Site du projet</span><a href="${p.siteu}" target="_blank" rel="noopener">${esc(p.site)} ↗</a></div>`:''}</div>
