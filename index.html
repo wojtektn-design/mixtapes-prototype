@@ -428,6 +428,7 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .abody .refs .ic:hover{background:var(--ink);color:var(--bg);box-shadow:none}
 @media(max-width:520px){.abody .refs li{grid-template-columns:44px minmax(0,1fr) 32px;gap:12px}}
 .tile .tag{background:var(--bg)}
+.filters+.people{margin-top:40px}
 @media(prefers-reduced-motion:reduce){.pmini,.pmini .art svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -692,7 +693,7 @@ pages.labo=()=>({html:`<header class="themes wrap band"><div class="in">
  <div class="facts"><div><span>Laboratoire commun</span>CNRS et Deezer</div><div><span>Nos tutelles</span><a href="https://www.deezer.com/fr/" target="_blank" rel="noopener">Deezer</a>, <a href="https://www.cnrs.fr/fr" target="_blank" rel="noopener">CNRS</a>, <a href="https://www.ehess.fr/fr" target="_blank" rel="noopener">EHESS</a>, <a href="https://u-paris.fr/" target="_blank" rel="noopener">Université Paris Cité</a>, <a href="https://www.pantheonsorbonne.fr/" target="_blank" rel="noopener">Université Paris 1 Panthéon‑Sorbonne</a></div><div><span>Nos partenaires</span><a href="https://anr.fr/" target="_blank" rel="noopener">ANR</a>, Campus Condorcet, <a href="https://geographie-cites.cnrs.fr/" target="_blank" rel="noopener">UMR Géographie‑cités</a></div><div><span>Nous contacter</span>cnrs-deezer-mixtapes@cnrs.fr</div></div>
 </div></header>
 <section class="wrap band"><div class="in">
- <div class="head"><h2>L’équipe</h2><div class="chips">${['m','a','x'].map(r=>`<button class="chip" data-r="${r}" aria-pressed="${state.role===r}">${{m:'Les Mixtapeur·se·s',a:'Nos featuring',x:'Les ancien·ne·s membres'}[r]} · ${PE.filter(p=>p.r===r).length}</button>`).join('')}</div></div>
+ <h2>L’équipe</h2><div class="filters" style="margin-top:28px"><div class="chips"><span class="flabel">Statut</span>${['m','a','x'].map(r=>`<button class="chip" data-r="${r}" aria-pressed="${state.role===r}">${{m:'Les Mixtapeur·se·s',a:'Nos featuring',x:'Les ancien·ne·s membres'}[r]} · ${PE.filter(p=>p.r===r).length}</button>`).join('')}</div></div>
  ${note('Les trois groupes et leurs intitulés sont ceux du site actuel. Une seule page, trois onglets, au lieu d’une page de 16 000 caractères. Chaque carte ouvre une fiche avec la bio et la mixtape de la personne.')}
  <div class="people" id="list"></div></div></section>`,
  mount(){const draw=()=>{$('#list').innerHTML=PE.filter(p=>p.r===state.role).map(q=>`<a class="person" href="#personne-${q.id}"><span class="av">${avatar(q)}</span><b>${esc(q.n)}</b><span>${esc(q.ts)}</span></a>`).join('');document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===state.role))};
