@@ -380,6 +380,12 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .aavs{display:inline-flex}.aav{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 3px var(--bg);display:block}.aav+.aav{margin-left:-10px}
 .aav svg,.aav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .aav.ini{display:grid;place-items:center;background:var(--black);color:#fff;font:700 15px Figtree,sans-serif}
+.crumb:has(.bkb){margin-bottom:40px}
+.bkb{display:inline-flex;align-items:center;gap:6px;padding:8px 16px 8px 11px;border-radius:99px;border:1.5px solid currentColor;color:var(--ink);font:600 14px/1 Figtree,sans-serif;text-decoration:none!important;transition:background .2s,color .2s}
+.bkb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.bkb:hover{background:var(--ink);color:var(--bg)}.bkb:hover svg{transform:translateX(-2px)}
+.bkb:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.fhero .bkb{color:#fff}.fhero .bkb:hover{background:#fff;color:#141414}
 @media(prefers-reduced-motion:reduce){.pmini,.pmini .art svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -571,7 +577,7 @@ pages.recherche=()=>({html:`<section class="wrap band"><div class="in">
 pages.projet=id=>{const p=PR.find(x=>x.id===id);if(!p)return pages.recherche();const i=PR.indexOf(p),nx=PR[(i+1)%PR.length];
  const pubs=PU.filter(u=>u.pr===id),arts=AR.filter(a=>a.pr===id),kids=PR.filter(x=>x.parent===id),par=PR.find(x=>x.id===p.parent);
  return {html:`<header class="fhero wrap band"><div class="in"><div>
- <div class="crumb" style="margin-bottom:40px"><a href="#recherche">Projets</a> / ${esc(p.k)}</div>
+ <div class="crumb"><a class="bkb" href="#recherche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Projets</a></div>
  <div class="chips"><span class="badge${done(p)?'':' live'}" style="background:#fff;color:#141414">${done(p)?'Terminé':'En cours'}</span>${p.th.map(t=>`<a class="tag p th" href="#recherche" data-goth="${t}">${esc(TH[t])}</a>`).join('')}</div>
  <h1 style="font-size:clamp(48px,6.4vw,92px);margin-top:20px;overflow-wrap:anywhere">${esc(p.k)}</h1><p class="lead">${esc(p.x)}</p>
  <div class="facts"><div><span>Dates</span>${esc(p.dt)}</div><div><span>Financement</span>${p.fh}</div><div><span>En collaboration avec</span>${p.wh}</div>${p.site?`<div><span>Site du projet</span><a href="${p.siteu}" target="_blank" rel="noopener">${esc(p.site)} ↗</a></div>`:''}</div>
@@ -629,7 +635,7 @@ pages.journal=()=>({html:`<section class="wrap band"><div class="in">
 pages.article=id=>{const a=AR.find(x=>x.id===id),x=ARX[id];if(!a||!x)return pages.journal();const pr=PR.find(p=>p.id===a.pr);
  const who=a.au.map(v=>P(v)?`<a href="#personne-${v}">${esc(P(v).n)}</a>`:esc(v)).join(' et '),oth=AR.filter(o=>o.id!==id).slice(0,3);
  return {html:`<article class="wrap band apg"><div class="in">
- <div class="crumb" style="margin-bottom:40px"><a href="#journal">Blog</a> / ${esc(a.ti)}</div>
+ <div class="crumb"><a class="bkb" href="#journal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Blog</a></div>
  <header class="ahead"><div class="chips"><span class="tag th">${esc(TH[a.th])}</span>${pr?`<a class="tag p pj" href="#projet-${pr.id}">Projet ${esc(pr.k)}</a>`:''}</div>
   <h1>${esc(a.ti)}</h1>
   <p class="ameta"><span class="aby"><span class="aavs">${a.au.map(v=>P(v)?`<a class="aav" href="#personne-${v}" title="${esc(P(v).n)}" tabindex="-1" aria-hidden="true">${avatar(P(v))}</a>`:`<span class="aav ini" title="${esc(v)}" aria-hidden="true">${esc(v.split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2))}</span>`).join('')}</span><span>Par ${who}</span></span><span>${fd(a.d)}</span><span>${a.m} min de lecture</span></p></header>
@@ -652,7 +658,7 @@ pages.labo=()=>({html:`<header class="themes wrap band"><div class="in">
 
 pages.personne=id=>{const q=P(id);if(!q)return pages.labo();const prj=PR.filter(p=>p.team.includes(id)),pubs=PU.filter(u=>u.au.includes(id)),ses=SE.filter(s=>s.pid===id);const c=COLS[q.i%COLS.length];
  return {html:`<section class="wrap band"><div class="in">
- <div class="crumb" style="margin-bottom:40px"><a href="#labo">Le labo</a> / ${esc(q.n)}</div>
+ <div class="crumb"><a class="bkb" href="#labo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Le labo</a></div>
  <div class="cols" style="align-items:start">
   <div style="display:grid;gap:20px"><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><span class="av" style="width:128px;height:128px;border-radius:50%;overflow:hidden;position:relative;flex:none">${avatar(q)}</span><div class="phn"><span class="badge">${ROLE[q.r]}</span><h1 style="font-size:clamp(40px,5.4vw,68px);margin-top:12px">${esc(q.n)}</h1></div></div>
   ${q.t?`<p style="margin:0;font-weight:600;font-size:18px">${esc(cap(q.t))}</p>`:''}<p class="bio">${esc(q.b)}</p>${note('Titre et bio reprennent le site actuel, reformulés : le texte exact reste à recoller. La photo sera reprise telle quelle.')}
