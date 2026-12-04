@@ -438,6 +438,10 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .head>a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .bkb{height:36px;padding:0 16px 0 11px;gap:8px}
 .head>a{padding:0 12px 0 16px;gap:6px}
+.pcard .txt{display:flex;flex-direction:column}
+.pcard .txt h3{margin-top:0}
+.pcfoot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:auto;padding-top:24px}
+.pcfoot .d{flex:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.btn .arw,.head>a .arw{transition:none}}
 @media(prefers-reduced-motion:reduce){.pmini,.pmini .art svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
@@ -796,7 +800,7 @@ function spectro(){const cv=$('#cv'),spec=$('#spec'),ctx=cv.getContext('2d');let
 function player(){const L=PR.filter(p=>!done(p)),tr=$('#tracks'),card=$('#pcard'),pl=$('#player');let cur=0;
  tr.innerHTML=L.map((p,i)=>`<li><button data-i="${i}"><span class="ic" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="t">${esc(p.k)}</span><span class="m">${esc(yrs(p))}</span><span class="bar"></span></button></li>`).join('');
  const show=i=>{cur=i;tr.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-current',j===i);const bar=b.querySelector('.bar');bar.style.animation='none';bar.offsetWidth;bar.style.animation=''});
-  const p=L[i];card.innerHTML=`<a class="pcard swap" href="#projet-${p.id}"><div class="art">${art(p.c,p.sd)}</div><div class="txt"><div class="meta">${esc(yrs(p))} · financé par ${esc(p.f)}</div><h3>${esc(p.k)}</h3><p style="margin:0;color:#e9e6e0">${esc(p.x)}</p><p class="meta" style="margin:14px 0 0;color:${p.c};font-weight:600">Ouvrir la fiche →</p></div></a>`};
+  const p=L[i];card.innerHTML=`<a class="pcard swap" href="#projet-${p.id}"><div class="art">${art(p.c,p.sd)}</div><div class="txt"><h3>${esc(p.k)}</h3><p style="margin:0;color:#e9e6e0">${esc(p.x)}</p><div class="pcfoot meta"><span>Financé par ${esc(p.f)}</span><span class="d">${esc(yrs(p))}</span></div></div></a>`};
  tr.onanimationend=e=>{if(e.target.classList.contains('bar'))show((cur+1)%L.length)};tr.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
  pl.onpointerenter=()=>pl.classList.add('paused');pl.onpointerleave=()=>pl.classList.remove('paused');pl.onfocusin=()=>pl.classList.add('paused');show(0)}
 function soft(fn){if(document.startViewTransition&&!reduce){view.style.viewTransitionName='none';const vt=document.startViewTransition(fn);vt.finished.finally(()=>view.style.viewTransitionName='')}else fn()}
