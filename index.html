@@ -369,6 +369,18 @@ footer .in:has(.thm) .big{grid-column:1/-2!important}
 .thm[aria-checked="true"] .tht{background:var(--fil)}.thm[aria-checked="true"] .thk{transform:translateX(22px)}.thm[aria-checked="true"] .sun{opacity:0}.thm[aria-checked="true"] .moon{opacity:1}
 .thm:hover .tht{background:#4a4945}.thm[aria-checked="true"]:hover .tht{background:#ff7448}
 @media(max-width:520px){footer .in:has(.thm) .big{grid-column:1/-1!important}.thm{grid-column:1/-1;justify-self:start;margin-top:8px}}
+.is-dark{--blue:#0b1f6e;--coral:#d9471b;--fil:#ff7a4d;--dblue:#0b1f6e}
+.is-dark .news{background:#a93a17}
+.is-dark nav .btn{background:#d9471b}
+.is-dark #nlogo .tape{fill:#ff5928}.is-dark #nfil{stroke:#ff6a3d!important}
+.is-dark .tgrid button:hover{background:#c2421a}
+.is-dark .art,.is-dark .pmini .art,.is-dark .vis{filter:brightness(.82) saturate(.92)}
+.is-dark .suite:focus-visible,.is-dark .wtabs button:focus-visible{outline-color:#8aa4ff}
+.is-dark .thm[aria-checked="true"] .tht{background:#d9471b}
+.is-dark .pcard{background:#1e1d1c;color:#f2efe9}
+.is-dark .tgrid button{background:rgba(255,255,255,.08)!important;color:#f2efe9!important}
+.is-dark .tgrid button:hover,.is-dark .tgrid button:focus-visible{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.is-dark .tgrid button span{color:#b9c2e6}
 @media(prefers-reduced-motion:reduce){.pmini,.pmini .art svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -784,7 +796,7 @@ addEventListener('hashchange',()=>{if(GOPU==null||location.hash!=='#publications
   r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
  setTimeout(go,120)});
 (()=>{const r=document.documentElement,b=$('#thm'),mq=matchMedia('(prefers-color-scheme: dark)');
- const cur=()=>r.dataset.mxTheme?r.dataset.mxTheme==='dark':(r.dataset.theme?r.dataset.theme==='dark':mq.matches),sync=()=>b.setAttribute('aria-checked',cur());
+ const cur=()=>r.dataset.mxTheme?r.dataset.mxTheme==='dark':(r.dataset.theme?r.dataset.theme==='dark':mq.matches),sync=()=>{const d=cur();b.setAttribute('aria-checked',d);r.classList.toggle('is-dark',d)};
  try{const t=localStorage.getItem('mx-theme');if(t==='dark'||t==='light')r.dataset.mxTheme=t}catch(e){}
  sync();mq.addEventListener('change',sync);new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:['data-theme']});
  b.addEventListener('click',()=>{const t=cur()?'light':'dark';r.dataset.mxTheme=t;try{localStorage.setItem('mx-theme',t)}catch(e){}sync()})})();
