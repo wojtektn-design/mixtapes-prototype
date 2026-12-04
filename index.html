@@ -442,6 +442,7 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .pcard .txt h3{margin-top:0}
 .pcfoot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:auto;padding-top:24px}
 .pcfoot .d{flex:none;white-space:nowrap}
+.mini.nolink{cursor:default}.mini.nolink:hover h4{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.btn .arw,.head>a .arw{transition:none}}
 @media(prefers-reduced-motion:reduce){.pmini,.pmini .art svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
@@ -676,7 +677,7 @@ pages.seminaire=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),re
  ${nx?`<div class="next"><div class="dt">${+nx.d.slice(8)}<small>${MOIS.at(+nx.d.slice(5,7)-1)} ${nx.d.slice(0,4)} · ${esc(nx.h)}</small><small style="font-weight:500;font-size:14px;color:#c9c4bb">${days===0?'Aujourd’hui':'Dans '+days+' jours'}</small></div>
   <div><span class="badge" style="background:var(--coral);color:#fff"><svg class="cal" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>Prochaine séance${nx2.length>1?' · double':''}</span><div class="sp" style="margin-top:16px">${nx2.map(s=>`<div><b>${s.pid?`<a href="#personne-${s.pid}" style="color:#fff">${esc(spName(s))}</a>`:esc(spName(s))}</b> <span style="color:#c9c4bb">· ${esc(s.af)}</span><h3>${esc(s.ti)}</h3></div>`).join('')}</div>
   <div class="ctas" style="margin-top:20px"><a class="btn light" href="https://groupes.renater.fr/sympa/subscribe/mixtapes-webinar" target="_blank" rel="noopener">S’inscrire à la liste de diffusion ↗</a><a class="btn ghost" href="https://mixtapes.cnrs.fr/wp-content/uploads/2026/09/Mixtapes_webinar_26_27_A4.pdf" target="_blank" rel="noopener">Programme 2026‑27 (PDF) ↗</a></div></div></div>`:''}
- <div class="sec"><h2>Séances suivantes</h2>${rest.map(s=>mini(fd(s.d).replace(/ \d{4}$/,''),s.ti,'#seminaire',spName(s))).join('')}</div></div>
+ <div class="sec"><h2>Séances suivantes</h2>${rest.map(s=>mini(fd(s.d).replace(/ \d{4}$/,''),s.ti,'#seminaire',spName(s)).replace(/^<a class="mini" href="[^"]*">/,'<div class="mini nolink">').replace(/<\/a>$/,'</div>')).join('')}</div></div>
  <div class="wpan" id="wp-ar" role="tabpanel" aria-labelledby="wt-ar" ${state.wtab==='ar'?'':'hidden'}>
  <div class="filters"><div class="chips"><span class="flabel">Saison</span><button class="chip" data-se="" aria-pressed="${!state.sea}">Toutes</button>${seas.map(s=>`<button class="chip" data-se="${s}" aria-pressed="${state.sea===s}">${s}</button>`).join('')}</div></div>
  <p class="count" id="cnt"></p><div id="list"></div></div></div></section>`,
