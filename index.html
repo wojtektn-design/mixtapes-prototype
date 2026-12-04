@@ -359,6 +359,7 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 #nfil{stroke:#ff5928!important}
 .phn{flex:1 1 220px;min-width:0}.phn h1{text-wrap:balance}
 .phn{flex-basis:100%}
+html[data-mx-theme=dark],html[data-mx-theme=dark] body{color-scheme:dark!important}html[data-mx-theme=light],html[data-mx-theme=light] body{color-scheme:light!important}
 footer .in:has(.thm) .big{grid-column:1/-2!important}
 .thm{all:unset;cursor:pointer;grid-column:-2/-1;justify-self:end;align-self:end;display:inline-flex;align-items:center;gap:12px;font:600 14px Figtree,sans-serif;color:#e9e6e0}
 .thm:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:999px}
@@ -783,10 +784,10 @@ addEventListener('hashchange',()=>{if(GOPU==null||location.hash!=='#publications
   r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
  setTimeout(go,120)});
 (()=>{const r=document.documentElement,b=$('#thm'),mq=matchMedia('(prefers-color-scheme: dark)');
- const cur=()=>r.dataset.theme?r.dataset.theme==='dark':mq.matches,sync=()=>b.setAttribute('aria-checked',cur());
- try{const t=localStorage.getItem('mx-theme');if(t==='dark'||t==='light')r.dataset.theme=t}catch(e){}
- sync();mq.addEventListener('change',sync);
- b.addEventListener('click',()=>{const t=cur()?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('mx-theme',t)}catch(e){}sync()})})();
+ const cur=()=>r.dataset.mxTheme?r.dataset.mxTheme==='dark':(r.dataset.theme?r.dataset.theme==='dark':mq.matches),sync=()=>b.setAttribute('aria-checked',cur());
+ try{const t=localStorage.getItem('mx-theme');if(t==='dark'||t==='light')r.dataset.mxTheme=t}catch(e){}
+ sync();mq.addEventListener('change',sync);new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:['data-theme']});
+ b.addEventListener('click',()=>{const t=cur()?'light':'dark';r.dataset.mxTheme=t;try{localStorage.setItem('mx-theme',t)}catch(e){}sync()})})();
 route();
 }
 navlogo();</script>
