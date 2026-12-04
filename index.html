@@ -653,7 +653,6 @@ pages.article=id=>{const a=AR.find(x=>x.id===id),x=ARX[id];if(!a||!x)return page
   <p class="ameta"><span class="aby"><span class="aavs">${a.au.map(v=>P(v)?`<a class="aav" href="#personne-${v}" title="${esc(P(v).n)}" tabindex="-1" aria-hidden="true">${avatar(P(v))}</a>`:`<span class="aav ini" title="${esc(v)}" aria-hidden="true">${esc(v.split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2))}</span>`).join('')}</span><span>Par ${who}</span></span><span>${fd(a.d)}</span><span>${a.m} min de lecture</span></p></header>
  <figure class="acover"><img src="${ARIM[x.cv]}" alt=""><figcaption>${esc(x.cr)}</figcaption></figure>
  <div class="abody">${arImg(x.h)}</div>
- <p class="asrc"><a class="btn ghost" href="${a.u}" target="_blank" rel="noopener">Voir l’article sur le site actuel ↗</a></p>
  </div></article>
 <section class="wrap band" style="padding-top:0"><div class="in"><div class="head"><h2>D’autres articles</h2><a href="#journal">Tout le blog →</a></div><div class="grid3" style="margin-top:24px">${oth.map(postCard).join('')}</div></div></section>`}};
 
