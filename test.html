@@ -488,6 +488,13 @@ body.avis-open .avis{display:none}
 .avp .act{display:flex;gap:16px;align-items:center;margin-top:10px}
 .avp .act button:not(.btn){all:unset;cursor:pointer;font:600 13px/1 Figtree,sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .avp .act button:not(.btn):hover{color:var(--ink)}.avp .act button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.avp .hd{position:relative}.avp .mnu{margin-left:auto;position:relative}
+.avp .dots{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.avp .dots svg{width:18px;height:18px;fill:currentColor}.avp .dots:hover,.avp .dots[aria-expanded=true]{background:var(--panel);color:var(--ink)}
+.avp .dots:focus-visible,.avp .pop button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.avp .pop{position:absolute;right:0;top:calc(100% + 6px);z-index:2;min-width:160px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);display:grid}
+.avp .pop button{all:unset;cursor:pointer;padding:10px 12px;border-radius:8px;font:600 14px/1 Figtree,sans-serif;color:var(--ink)}
+.avp .pop button:hover{background:var(--panel)}.avp .pop .dg{color:#d12b1f}
 .avp .act.cf span{font-size:13px;color:var(--ink);margin-right:auto}.avp .act .dg{color:#d12b1f!important}
 .avp .act.edit{display:grid;gap:10px}.avp .act .row2{display:flex;gap:16px;justify-content:flex-end;align-items:center}
 .avp .act textarea{font:400 16px/1.4 Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;padding:10px 12px;resize:vertical;width:100%;box-sizing:border-box}
@@ -952,7 +959,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  const lst=pn.querySelector('.lst'),frm=pn.querySelector('form');let F='page',ALL=[];
  const dt=s=>{const d=new Date(s);return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+', '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
  const draw=()=>{const M=mine(),h=cur(),L=ALL.filter(c=>F==='all'||c.p===h).sort((a,b)=>b.d.localeCompare(a.d));pn.querySelector('.on b').textContent=lab(h);
-  lst.innerHTML=L.length?L.map(c=>`<li><div class="hd"><span class="av">${esc((c.n||'?').trim().slice(0,1).toUpperCase())}</span><div><b>${esc(c.n)}</b><time>${dt(c.d)}</time></div></div><p class="tx">${esc(c.t).replace(/\n/g,'<br>')}${c.e?' <span class="ed">(modifié)</span>':''}</p>${F==='all'?`<a class="pg" href="#${esc(c.p)}">${esc(lab(c.p))}</a>`:''}${c.id&&M[c.id]?`<div class="act" data-id="${esc(c.id)}"><button type="button" data-a="ed">Modifier</button><button type="button" data-a="rm">Supprimer</button></div>`:''}</li>`).join(''):`<li class="empty">${F==='page'?'Aucun avis sur cette page pour l’instant.':'Aucun avis pour l’instant.'}</li>`;
+  lst.innerHTML=L.length?L.map(c=>`<li data-id="${esc(c.id||'')}"><div class="hd"><span class="av">${esc((c.n||'?').trim().slice(0,1).toUpperCase())}</span><div><b>${esc(c.n)}</b><time>${dt(c.d)}</time></div>${c.id&&M[c.id]?`<div class="mnu"><button type="button" class="dots" aria-label="Actions sur cet avis" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></button><div class="pop" role="menu" hidden><button type="button" role="menuitem" data-a="ed">Modifier</button><button type="button" role="menuitem" class="dg" data-a="rm">Supprimer</button></div></div>`:''}</div><p class="tx">${esc(c.t).replace(/\n/g,'<br>')}${c.e?' <span class="ed">(modifié)</span>':''}</p>${F==='all'?`<a class="pg" href="#${esc(c.p)}">${esc(lab(c.p))}</a>`:''}${c.id&&M[c.id]?`<div class="act" hidden></div>`:''}</li>`).join(''):`<li class="empty">${F==='page'?'Aucun avis sur cette page pour l’instant.':'Aucun avis pour l’instant.'}</li>`;
   const n=ALL.length,cn=btn.querySelector('.cnt');cn.hidden=!n;cn.textContent=n};
  const load=async()=>{try{ALL=await store.list()}catch(e){ALL=[]}draw()};
  const open=o=>{pn.hidden=!o;btn.setAttribute('aria-expanded',o);document.body.classList.toggle('avis-open',o);if(o){load();setTimeout(()=>pn.querySelector('.x').focus(),50)}};
@@ -960,11 +967,15 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!pn.hidden){open(false);btn.focus()}});
  pn.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;pn.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
  addEventListener('hashchange',()=>{if(!pn.hidden)draw()});
- lst.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const box=b.closest('.act'),id=box.dataset.id,li=box.closest('li'),c=ALL.find(x=>x.id===id);if(!c)return;const a=b.dataset.a;
+ const shut=()=>lst.querySelectorAll('.pop:not([hidden])').forEach(p=>{p.hidden=true;p.previousElementSibling.setAttribute('aria-expanded','false')});
+ document.addEventListener('click',e=>{if(!e.target.closest('.mnu'))shut()});
+ pn.addEventListener('keydown',e=>{if(e.key==='Escape'&&lst.querySelector('.pop:not([hidden])')){e.stopPropagation();const d=lst.querySelector('.pop:not([hidden])').previousElementSibling;shut();d.focus()}},true);
+ lst.addEventListener('click',async e=>{const d=e.target.closest('.dots');if(d){const p=d.nextElementSibling,o=p.hidden;shut();p.hidden=!o;d.setAttribute('aria-expanded',o);if(o)p.querySelector('button').focus();return}
+  const b=e.target.closest('button[data-a]');if(!b)return;const li=b.closest('li'),id=li.dataset.id,box=li.querySelector('.act'),c=ALL.find(x=>x.id===id);if(!c||!box)return;const a=b.dataset.a;shut();box.hidden=false;
   const busy=async f=>{li.querySelectorAll('button,textarea').forEach(x=>x.disabled=true);try{await f();await load()}catch(err){li.querySelectorAll('button,textarea').forEach(x=>x.disabled=false);const w=li.querySelector('.err')||li.appendChild(Object.assign(document.createElement('p'),{className:'err'}));w.textContent='Échec, réessayez.'}};
-  if(a==='ed'){const tx=li.querySelector('.tx');tx.hidden=true;box.innerHTML=`<textarea rows="3" maxlength="1500"></textarea><div class="row2"><button type="button" data-a="no">Annuler</button><button type="button" class="btn" data-a="ok">Enregistrer</button></div>`;box.classList.add('edit');const ta=box.querySelector('textarea');ta.value=c.t;ta.focus()}
+  if(a==='ed'){const tx=li.querySelector('.tx');tx.hidden=true;box.className='act edit';box.innerHTML=`<textarea rows="3" maxlength="1500"></textarea><div class="row2"><button type="button" data-a="no">Annuler</button><button type="button" class="btn" data-a="ok">Enregistrer</button></div>`;const ta=box.querySelector('textarea');ta.value=c.t;ta.focus()}
   else if(a==='ok'){const t=box.querySelector('textarea').value.trim();if(t)busy(()=>store.edit(id,t))}
-  else if(a==='rm'){box.innerHTML=`<span>Supprimer cet avis ?</span><button type="button" data-a="no">Annuler</button><button type="button" class="dg" data-a="yes">Supprimer</button>`;box.classList.add('cf')}
+  else if(a==='rm'){box.className='act cf';box.innerHTML=`<span>Supprimer cet avis ?</span><button type="button" data-a="no">Annuler</button><button type="button" class="dg" data-a="yes">Supprimer</button>`;}
   else if(a==='yes')busy(()=>store.del(id));
   else if(a==='no')draw()});
  frm.n.value=ls.get(NK)||'';
