@@ -376,6 +376,10 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .asrc{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 @media(max-width:700px){.abody{font-size:17px}.acover{margin:28px 0 32px}.acover img{border-radius:14px}}
 .post .pimg{overflow:hidden;background:var(--panel)}.post .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.post:hover .pimg img{transform:scale(1.03)}
+.ameta{align-items:center}.aby{display:inline-flex;align-items:center;gap:12px}
+.aavs{display:inline-flex}.aav{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 3px var(--bg);display:block}.aav+.aav{margin-left:-10px}
+.aav svg,.aav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aav.ini{display:grid;place-items:center;background:var(--black);color:#fff;font:700 15px Figtree,sans-serif}
 @media(prefers-reduced-motion:reduce){.pmini,.pmini .art svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -628,7 +632,7 @@ pages.article=id=>{const a=AR.find(x=>x.id===id),x=ARX[id];if(!a||!x)return page
  <div class="crumb" style="margin-bottom:40px"><a href="#journal">Blog</a> / ${esc(a.ti)}</div>
  <header class="ahead"><div class="chips"><span class="tag th">${esc(TH[a.th])}</span>${pr?`<a class="tag p pj" href="#projet-${pr.id}">Projet ${esc(pr.k)}</a>`:''}</div>
   <h1>${esc(a.ti)}</h1>
-  <p class="ameta"><span>Par ${who}</span><span>${fd(a.d)}</span><span>${a.m} min de lecture</span></p></header>
+  <p class="ameta"><span class="aby"><span class="aavs">${a.au.map(v=>P(v)?`<a class="aav" href="#personne-${v}" title="${esc(P(v).n)}" tabindex="-1" aria-hidden="true">${avatar(P(v))}</a>`:`<span class="aav ini" title="${esc(v)}" aria-hidden="true">${esc(v.split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2))}</span>`).join('')}</span><span>Par ${who}</span></span><span>${fd(a.d)}</span><span>${a.m} min de lecture</span></p></header>
  <figure class="acover"><img src="${ARIM[x.cv]}" alt=""><figcaption>${esc(x.cr)}</figcaption></figure>
  <div class="abody">${arImg(x.h)}</div>
  <p class="asrc"><a class="btn ghost" href="${a.u}" target="_blank" rel="noopener">Voir l’article sur le site actuel ↗</a></p>
