@@ -354,6 +354,7 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .tipup:hover::after,.tipup:focus-visible::after{transform:translate(-50%,0)!important}
 @media(max-width:700px){.tipup::after{left:0!important;transform:none!important}}
 #nfil{stroke:#ff5928!important}
+.phn{flex:1 1 220px;min-width:0}.phn h1{text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.pmini,.pmini .art svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -614,7 +615,7 @@ pages.personne=id=>{const q=P(id);if(!q)return pages.labo();const prj=PR.filter(
  return {html:`<section class="wrap band"><div class="in">
  <div class="crumb"><a href="#labo">Le labo</a> / ${esc(q.n)}</div>
  <div class="cols" style="align-items:center">
-  <div style="display:grid;gap:20px"><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><span class="av" style="width:128px;height:128px;border-radius:50%;overflow:hidden;position:relative;flex:none">${avatar(q)}</span><div><span class="badge">${ROLE[q.r]}</span><h1 style="font-size:clamp(40px,5.4vw,68px);margin-top:12px">${esc(q.n)}</h1></div></div>
+  <div style="display:grid;gap:20px"><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><span class="av" style="width:128px;height:128px;border-radius:50%;overflow:hidden;position:relative;flex:none">${avatar(q)}</span><div class="phn"><span class="badge">${ROLE[q.r]}</span><h1 style="font-size:clamp(40px,5.4vw,68px);margin-top:12px">${esc(q.n)}</h1></div></div>
   ${q.t?`<p style="margin:0;font-weight:600;font-size:18px">${esc(cap(q.t))}</p>`:''}<p class="bio">${esc(q.b)}</p>${note('Titre et bio reprennent le site actuel, reformulés : le texte exact reste à recoller. La photo sera reprise telle quelle.')}
   <p style="margin:0;color:var(--soft)">${prj.length} projet${prj.length>1?'s':''} · ${pubs.length} publication${pubs.length>1?'s':''}${ses.length?' · '+ses.length+' séance'+(ses.length>1?'s':'')+' au webinaire':''}</p>
   ${q.u?`<div class="ctas"><a class="btn ghost" href="${q.u}" target="_blank" rel="noopener">En savoir plus ↗</a></div>`:''}</div>
