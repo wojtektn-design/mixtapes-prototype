@@ -333,6 +333,20 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .hsep{border-top:1px solid var(--line);padding-top:56px}
 .tgrid button:hover,.tgrid button:focus-visible{background:#fff!important;color:#141414!important;transform:translateY(-3px)}
 .tgrid button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pminis{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.pmini{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:stretch;border-radius:16px;overflow:hidden;background:var(--panel);color:var(--ink);text-decoration:none;transition:transform .3s}
+.pmini:hover{transform:translateY(-3px)}
+.pmini .art{position:relative;aspect-ratio:16/10;overflow:hidden}
+.pmini .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s}
+.pmini:hover .art svg{transform:scale(1.05)}
+.pmini .pt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:12px 16px;min-width:0}
+.pmini h4{margin:0;font:700 18px/1.15 Figtree,sans-serif}
+.pmini .x{font-size:13px;color:var(--soft)}
+.pmini .tag{background:var(--bg);font-size:12px}
+.pmini{grid-template-columns:184px minmax(0,1fr)}.pmini .art{aspect-ratio:auto;min-height:104px}
+@media(max-width:520px){.pmini{grid-template-columns:132px minmax(0,1fr)}}
+.tile.tk{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.pmini,.pmini .art svg{transition:none}}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -598,7 +612,7 @@ pages.personne=id=>{const q=P(id);if(!q)return pages.labo();const prj=PR.filter(
   ${q.u?`<div class="ctas"><a class="btn ghost" href="${q.u}" target="_blank" rel="noopener">En savoir plus ↗</a></div>`:''}</div>
   <aside class="mix" aria-label="Sa mixtape"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:${c}">Sa mixtape</b><span style="font-size:14px;color:#c9c4bb">sur Deezer</span></div>${DZ_OK&&dzId(q.mx,q.id)?`<iframe class="dz" title="Mixtape de ${esc(q.n)} sur Deezer" src="https://widget.deezer.com/widget/dark/playlist/${dzId(q.mx,q.id)}" allow="encrypted-media; clipboard-write" loading="lazy"></iframe>`:`<div class="wave">${bars(c,q.i*7+3,'#141414').replace(/fill="#141414" opacity/g,'fill="'+c+'" opacity')}</div><a class="btn" href="${q.mx}" target="_blank" rel="noopener" style="background:${c};color:#fff;justify-self:start">▶ Écouter la mixtape de ${esc(q.n.split(' ')[0])}</a>`}</aside>
  </div>
- ${prj.length?`<div class="sec"><h2>Ses projets</h2><div class="grid3">${prj.map(pcard).join('')}</div></div>`:''}
+ ${prj.length?`<div class="sec"><h2>Ses projets</h2><div class="pminis">${prj.map(p=>`<a class="pmini" href="#projet-${p.id}"><div class="art">${art(p.c,p.sd)}</div><div class="pt"><h4>${esc(p.k)}</h4><span class="x">${esc(yrs(p))}</span><span class="tag th">${esc(TH[p.th[0]])}</span></div></a>`).join('')}</div></div>`:''}
  <div class="cols sec">
   <div><h2>Ses publications</h2>${pubs.length?pubs.map(u=>mini(u.y,u.ti,'#publications',u.t)).join(''):'<p style="color:var(--soft)">Aucune publication reliée pour l’instant.</p>'}</div>
   <div><h2>Au webinaire</h2>${ses.length?ses.map(s=>mini(fd(s.d).slice(-4),s.ti,'#seminaire',s.d>=TODAY?'À venir':'Passée')).join(''):'<p style="color:var(--soft)">Aucune séance reliée pour l’instant.</p>'}</div>
@@ -738,6 +752,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-wt]');if(!
  document.querySelectorAll('[data-wt]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.wpan').forEach(p=>p.hidden=p.id!=='wp-'+state.wtab);
  dispatchEvent(new Event('resize'));const t=document.querySelector('.wtabs');if(t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:'smooth'})});
 document.addEventListener('keydown',e=>{const b=e.target.closest('[data-wt]');if(!b||!/^Arrow(Left|Right)$/.test(e.key))return;const o=document.querySelector('[data-wt]:not([aria-selected="true"])');o.click();o.focus()});
+document.addEventListener('click',e=>{const t=e.target.closest('.tile.tk');if(!t||e.target.closest('a'))return;const a=t.querySelector('a.cover');if(a)a.click()});
 route();
 }
 navlogo();</script>
