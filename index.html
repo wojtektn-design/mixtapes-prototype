@@ -330,6 +330,7 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .tile.tk .tb::before{content:"";position:absolute;pointer-events:none;top:0;bottom:0;left:-8px;width:16px;
  background:radial-gradient(circle at 50% 0,var(--bg) 8px,transparent 8.5px),radial-gradient(circle at 50% 100%,var(--bg) 8px,transparent 8.5px),radial-gradient(circle,var(--bg) 1.6px,transparent 2.1px) center top 20px/10px 10px repeat-y}
 .tgrid button{min-height:150px!important}
+.hsep{border-top:1px solid var(--line);padding-top:56px;margin-top:-32px}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -487,7 +488,7 @@ pages.accueil=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),lp=P
   <a class="tile" href="#publications"><span class="k">Dernière publication<span class="r">${lp.d?fd(lp.d).replace(/ \d{4}$/,''):lp.y}</span></span><h3>${esc(lp.ti)}</h3><span style="color:var(--soft);font-size:14px">${esc(lp.v)}</span></a>
   <a class="tile" href="#journal"><span class="k">Dernier article du blog<span class="r">${fd(la.d).replace(/ \d{4}$/,'')}</span></span><h3>${esc(la.ti)}</h3><span class="tag p pj" style="align-self:flex-start">${esc(PR.find(p=>p.id===la.pr).k)}</span></a>
  </div></div></section>
-<section class="wrap band" style="padding-top:0"><div class="in">
+<section class="wrap band" style="padding-top:0"><div class="in hsep">
  <div class="head"><h2>${PR.filter(p=>!done(p)).length} projets en cours</h2><a href="#recherche">Tous les projets →</a></div>
  <div class="player" id="player"><ul class="tracks" id="tracks"></ul><div id="pcard"></div></div>
 </div></section>
