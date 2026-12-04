@@ -494,7 +494,7 @@ function avatar(p){if(PHOTO[p.id])return `<img src="${PHOTO[p.id]}" alt="" loadi
 const pcard=p=>`<a class="prj" href="#projet-${p.id}" aria-label="${esc(p.k)}"><div class="art">${art(p.c,p.sd)}</div><div class="b"><p lang="fr">${esc(p.x)}</p><div class="head"><div class="chips">${p.th.map(t=>`<span class="tag th">${esc(TH[t])}</span>`).join('')}</div><span class="date">${done(p)?esc(yrs(p)):p.s+' – Auj.'}</span></div></div></a>`;
 const lireTip=(h,t)=>{const s=[['arxiv.org','Lire le preprint sur arXiv'],['hal.science','Lire sur HAL'],['doi.org','Lire sur le site de l’éditeur (DOI)'],['ismir.net','Lire sur le site de TISMIR'],['inshs.cnrs.fr','Lire sur le site du CNRS']].find(x=>h.includes(x[0]));return s?s[1]:t};
 const THI={"decouverte":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2.1 4.9-4.9 2.1 2.1-4.9z\"/>","territoires":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.8 2.5 4 5.5 4 9s-1.2 6.5-4 9c-2.8-2.5-4-5.5-4-9s1.200-6.500 4-9z\"/>","famille":"<path d=\"M4 11l8-7 8 7v9H4zM10 20v-5h4v5\"/>","methodes":"<circle cx=\"8.8\" cy=\"12\" r=\"6\"/><circle cx=\"15.2\" cy=\"12\" r=\"6\"/>","rythmes":"<path d=\"M2 12h4l2.5-6.5 4 13 2.5-6.5H22\"/>"};
-const pubRow=u=>{const pr=PR.find(p=>p.id===u.pr),ar=AR.find(a=>a.id===u.ar);return `<article class="row"><div class="y">${u.y}<small>${esc(u.t)} · ${u.l}</small></div><div class="pb"><h3>${esc(u.ti)}</h3>${u.en?`<p class="v" style="font-style:italic;margin:6px 0 0">${esc(u.en)}</p>`:''}<p class="au">${auth(u.au)}</p><p class="v">${esc(u.v)}</p><div class="pdesc">${u.x.split("\n").map(t=>`<p class="sum">${esc(t)}</p>`).join("")}</div><button class="suite" type="button" aria-expanded="false" hidden>Suite</button><div class="chips"><span class="tag th">${esc(TH[u.th])}</span>${pr?`<a class="tag p pj" href="#projet-${pr.id}">Projet ${esc(pr.k)}</a>`:''}${ar?`<a class="tag" href="${ar.u}" target="_blank" rel="noopener">En savoir plus : article du blog ↗</a>`:''}</div></div><div class="acts">${u.lk.map(([t,h],i)=>{const tip=i?'Voir la revue : '+t:lireTip(h,t);return `<a class="btn tip${i?' ghost':''}" href="${h}" target="_blank" rel="noopener" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${i?'Revue':'Lire'} ↗</a>`}).join('')}</div></article>`};
+const pubRow=u=>{const pr=PR.find(p=>p.id===u.pr),ar=AR.find(a=>a.id===u.ar);return `<article class="row" data-pu="${PU.indexOf(u)}"><div class="y">${u.y}<small>${esc(u.t)} · ${u.l}</small></div><div class="pb"><h3>${esc(u.ti)}</h3>${u.en?`<p class="v" style="font-style:italic;margin:6px 0 0">${esc(u.en)}</p>`:''}<p class="au">${auth(u.au)}</p><p class="v">${esc(u.v)}</p><div class="pdesc">${u.x.split("\n").map(t=>`<p class="sum">${esc(t)}</p>`).join("")}</div><button class="suite" type="button" aria-expanded="false" hidden>Suite</button><div class="chips"><span class="tag th">${esc(TH[u.th])}</span>${pr?`<a class="tag p pj" href="#projet-${pr.id}">Projet ${esc(pr.k)}</a>`:''}${ar?`<a class="tag" href="${ar.u}" target="_blank" rel="noopener">En savoir plus : article du blog ↗</a>`:''}</div></div><div class="acts">${u.lk.map(([t,h],i)=>{const tip=i?'Voir la revue : '+t:lireTip(h,t);return `<a class="btn tip${i?' ghost':''}" href="${h}" target="_blank" rel="noopener" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${i?'Revue':'Lire'} ↗</a>`}).join('')}</div></article>`};
 const mini=(d,ti,href,x)=>`<a class="mini" href="${href}"><span class="d">${esc(d)}</span><h4>${esc(ti)}</h4><span class="x">${esc(x)}</span></a>`;
 const postCard=a=>{const pr=PR.find(p=>p.id===a.pr);return `<a class="post" href="${a.u}" target="_blank" rel="noopener"><div class="art">${bars(a.c,a.d.length+a.ti.length)}</div><div class="b"><span style="font-size:14px;color:var(--soft)">${fd(a.d)} · ${a.m} min de lecture</span><h3>${esc(a.ti)}</h3><p class="sum">${esc(a.x)}</p><span style="font-size:14px;font-weight:600">${a.au.map(x=>P(x)?P(x).n:x).map(esc).join(' et ')}</span><div class="chips"><span class="tag th">${esc(TH[a.th])}</span>${pr?`<span class="tag p pj">${esc(pr.k)}</span>`:''}</div></div></a>`};
 
@@ -557,7 +557,7 @@ pages.projet=id=>{const p=PR.find(x=>x.id===id);if(!p)return pages.recherche();c
  <h2 style="font-size:clamp(26px,3vw,36px);margin-bottom:24px">L’équipe</h2>
  <div class="people">${p.team.map(t=>{const q=P(t);return `<a class="person" href="#personne-${q.id}"><span class="av">${avatar(q)}</span><b>${esc(q.n)}</b><span>${p.co===q.id?'Coordination':esc(q.ts)}</span></a>`}).join('')}</div>${p.ex?`<p style="margin:20px 0 0;color:var(--soft)">Participe aussi : ${esc(p.ex.join(', '))}</p>`:''}
  <div class="cols sec">
-  <div><h2>Publications</h2>${pubs.length?pubs.map(u=>mini(u.y,u.ti,'#publications',u.t)).join(''):'<p style="color:var(--soft)">Pas encore de publication reliée.</p>'}</div>
+  <div><h2>Publications</h2>${pubs.length?pubs.map(u=>mini(u.y,u.ti,'#publications',u.t).replace('<a class="mini"','<a class="mini" data-gopu="'+PU.indexOf(u)+'"')).join(''):'<p style="color:var(--soft)">Pas encore de publication reliée.</p>'}</div>
   <div><h2>Dans le blog</h2>${arts.length?arts.map(a=>mini(fd(a.d).slice(-4),a.ti,'#journal','Article')).join(''):'<p style="color:var(--soft)">Pas encore d’article relié.</p>'}
   ${kids.concat(par?[par]:[]).length?`<h2 style="margin-top:40px">Projet${par?' parent':' dérivé'}</h2>${kids.concat(par?[par]:[]).map(k=>mini(yrs(k),k.k,'#projet-'+k.id,done(k)?'Terminé':'En cours')).join('')}`:''}</div>
  </div>
@@ -624,7 +624,7 @@ pages.personne=id=>{const q=P(id);if(!q)return pages.labo();const prj=PR.filter(
  </div>
  ${prj.length?`<div class="sec"><h2>Ses projets</h2><div class="pminis">${prj.map(p=>`<a class="pmini" href="#projet-${p.id}" aria-label="${esc(p.k)}" title="${esc(p.k)} · ${esc(yrs(p))}"><div class="art">${art(p.c,p.sd)}</div></a>`).join('')}</div></div>`:''}
  <div class="cols sec">
-  <div><h2>Ses publications</h2>${pubs.length?pubs.map(u=>mini(u.y,u.ti,'#publications',u.t)).join(''):'<p style="color:var(--soft)">Aucune publication reliée pour l’instant.</p>'}</div>
+  <div><h2>Ses publications</h2>${pubs.length?pubs.map(u=>mini(u.y,u.ti,'#publications',u.t).replace('<a class="mini"','<a class="mini" data-gopu="'+PU.indexOf(u)+'"')).join(''):'<p style="color:var(--soft)">Aucune publication reliée pour l’instant.</p>'}</div>
   <div><h2>Au webinaire</h2>${ses.length?ses.map(s=>mini(fd(s.d).slice(-4),s.ti,'#seminaire',s.d>=TODAY?'À venir':'Passée')).join(''):'<p style="color:var(--soft)">Aucune séance reliée pour l’instant.</p>'}</div>
  </div></div></section>`}};
 
@@ -763,6 +763,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-wt]');if(!
  dispatchEvent(new Event('resize'));const t=document.querySelector('.wtabs');if(t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:'smooth'})});
 document.addEventListener('keydown',e=>{const b=e.target.closest('[data-wt]');if(!b||!/^Arrow(Left|Right)$/.test(e.key))return;const o=document.querySelector('[data-wt]:not([aria-selected="true"])');o.click();o.focus()});
 document.addEventListener('click',e=>{const t=e.target.closest('.tile.tk');if(!t||e.target.closest('a'))return;const a=t.querySelector('a.cover');if(a)a.click()});
+let GOPU=null;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-gopu]');if(!a)return;GOPU=+a.dataset.gopu;state.ptype='Tous';state.pth='';state.pq=''});
+addEventListener('hashchange',()=>{if(GOPU==null||location.hash!=='#publications')return;const i=GOPU;GOPU=null;let n=0;
+ const go=()=>{const r=document.querySelector(`[data-pu="${i}"]`),d=r&&r.querySelector('.pdesc');if(!r||!d||!d.dataset.fit){if(++n<40)return setTimeout(go,60);if(r)r.scrollIntoView({block:'center'});return}
+  const b=r.querySelector('.suite');if(b&&!b.hidden&&b.getAttribute('aria-expanded')!=='true'){d.style.transition='none';b.click();void d.offsetHeight;d.style.transition=''}
+  r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
+ setTimeout(go,120)});
 route();
 }
 navlogo();</script>
