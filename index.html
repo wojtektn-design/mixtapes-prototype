@@ -329,6 +329,7 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .tile.tk:hover .tb,.tile.tk:focus-within .tb{transform:rotate(.8deg)}
 .tile.tk .tb::before{content:"";position:absolute;pointer-events:none;top:0;bottom:0;left:-8px;width:16px;
  background:radial-gradient(circle at 50% 0,var(--bg) 8px,transparent 8.5px),radial-gradient(circle at 50% 100%,var(--bg) 8px,transparent 8.5px),radial-gradient(circle,var(--bg) 1.6px,transparent 2.1px) center top 20px/10px 10px repeat-y}
+.tgrid button{min-height:150px!important}
 @media(prefers-reduced-motion:reduce){.tile.tk:hover .stub,.tile.tk:hover .tb,.tile.tk:focus-within .stub,.tile.tk:focus-within .tb{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -492,7 +493,7 @@ pages.accueil=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),lp=P
 </div></section>
 <section class="themes wrap band"><div class="in">
  <div class="head"><h2>Comment les pratiques d’écoute évoluent-elles à l’ère de l’abondance de l’offre et de la recommandation ?</h2><p style="margin:0;flex-basis:100%;max-width:48em;font-size:18px;line-height:1.5">Mixtapes est un lieu d’expérimentation et d’innovation autour des méthodes mixtes. Cinq thèmes pour entrer dans ses travaux.</p></div>
- <div class="tgrid">${Object.keys(TH).map(k=>`<button data-th="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${THI[k]}</svg><b>${esc(TH[k])}</b><span>${esc(THD[k])}</span></button>`).join('')}</div>
+ <div class="tgrid">${Object.keys(TH).map(k=>`<button data-th="${k}"><b>${esc(TH[k])}</b><span>${esc(THD[k])}</span></button>`).join('')}</div>
 </div></section>
 <section class="news wrap band" id="newsletter"><div class="in"><div><h2>Inscrivez-vous à notre newsletter</h2><p style="margin:12px 0 0;font-size:18px">Pour ne rien rater des études menées dans Mixtapes, stay tuned !</p></div><form class="nlf" id="nlf" novalidate>
  <div class="f"><label for="nl-n">Nom</label><input id="nl-n" name="nom" type="text" autocomplete="name" placeholder="Votre nom" required><p class="err" id="nl-n-e" hidden>Indiquez votre nom.</p></div>
