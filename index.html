@@ -512,6 +512,24 @@ body.avis-open .avis{display:none}
 .fhero .dst{font-style:normal;opacity:.6}
 .fhero .chips>.badge{display:none}
 div:has(>.mini[href^="#projet-"])>.mini{grid-template-columns:104px minmax(0,1fr) auto}
+@media(max-width:600px){
+.mini,.mini.nolink{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0}
+.mini .d{font-size:13px}.mini h4{font-size:16px;line-height:1.3}.mini .x{white-space:normal}
+.abody a,.refs a,.refs .ti,.refs .so,.row a{overflow-wrap:anywhere}
+.avis{width:48px;height:48px;padding:0;justify-content:center;gap:0}.avis>span{display:none}.avis svg{width:20px;height:20px}
+.avis .cnt{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;font-size:11px;box-shadow:0 0 0 2px var(--bg)}
+.filters .chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-block:2px;scroll-padding-inline:max(5vw,16px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.filters .chips::-webkit-scrollbar{display:none}.filters .chip,.filters .flabel{flex:none}.filters .flabel{width:auto;margin-right:4px}
+.fhero .in{gap:0}.fhero .in>div:not(.art){display:contents}
+.fhero .crumb{order:-2}.fhero .art{order:-1;aspect-ratio:2/1;margin:20px 0 24px;border-radius:16px}
+.tgrid{grid-template-columns:minmax(0,1fr)}.tgrid button{min-height:0!important;gap:8px!important;padding:18px 20px}.tgrid b{hyphens:auto;overflow-wrap:anywhere}
+.cloud{height:340px;margin-top:-48px!important}.cloud svg{width:720px;height:560px;margin-top:-250px;margin-left:auto;display:block}
+.pminis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.tag{min-height:32px;padding:0 12px}.suite{min-height:40px;padding-inline:4px!important}
+.row a:not(.tag):not(.btn){padding-block:6px;margin-block:-6px;display:inline-block}
+.tip::after{display:none}
+}
+@media(max-width:900px){nav .in{height:104px}nav.sc .in{height:64px}nav.sc{margin-bottom:40px}.logo svg{height:72px;transition:height .45s cubic-bezier(.3,.7,.2,1)}nav.sc .logo svg{height:44px}}
 @media(prefers-reduced-motion:reduce){.avp .spn{animation-duration:1.6s}}
 @media(max-width:600px){.avis{height:40px;padding:0 12px;font-size:13px;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}.avp{border-left:0}}
 @media(prefers-reduced-motion:reduce){.avis{transition:none}.avp{animation:none}}
