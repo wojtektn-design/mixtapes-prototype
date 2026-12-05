@@ -499,6 +499,11 @@ body.avis-open .avis{display:none}
 .avp .act.edit{display:grid;gap:10px}.avp .act .row2{display:flex;gap:16px;justify-content:flex-end;align-items:center}
 .avp .act textarea{font:400 16px/1.4 Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;padding:10px 12px;resize:vertical;width:100%;box-sizing:border-box}
 .avp .err{font-size:13px;color:#d12b1f;margin:0}
+.avp .hd b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.avp .trt{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px 0 6px;border-radius:99px;background:#e3f3e6;color:#1f7a3a;font:600 12px/1 Figtree,sans-serif}
+.avp .trt svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.avp .lst li.done .av{background:var(--soft)}.avp .lst li.done .tx,.avp .lst li.done time,.avp .lst li.done .pg{opacity:.5}
+.avp .lst li.done .hd b{color:var(--soft)}.avp .lst li.done .trt{color:#1f7a3a;opacity:1}
 .avp .ld,.avp .okd{display:inline-flex;align-items:center;gap:8px;cursor:default}.avp .btn.ld{opacity:.85}
 .avp .spn{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:avspin .7s linear infinite;flex:none}
 @keyframes avspin{to{transform:rotate(360deg)}}
@@ -990,9 +995,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  document.body.append(pn,btn);
  const lst=pn.querySelector('.lst'),frm=pn.querySelector('form');let F='page',ALL=[];
  const dt=s=>{const d=new Date(s);return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+', '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+ const TR=c=>/^trait/i.test(String(c.s||'').trim());
  const draw=()=>{const M=mine(),h=cur(),L=ALL.filter(c=>F==='all'||c.p===h).sort((a,b)=>b.d.localeCompare(a.d));pn.querySelector('.on b').textContent=lab(h);
-  lst.innerHTML=L.length?L.map(c=>`<li data-id="${esc(c.id||'')}"><div class="hd"><span class="av">${esc((c.n||'?').trim().slice(0,1).toUpperCase())}</span><div><b>${esc(c.n)}</b><time>${dt(c.d)}</time></div>${c.id&&M[c.id]?`<div class="mnu"><button type="button" class="dots" aria-label="Actions sur cet avis" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></button><div class="pop" role="menu" hidden><button type="button" role="menuitem" data-a="ed">Modifier</button><button type="button" role="menuitem" class="dg" data-a="rm">Supprimer</button></div></div>`:''}</div><p class="tx">${esc(c.t).replace(/\n/g,'<br>')}${c.e?' <span class="ed">(modifié)</span>':''}</p>${F==='all'?`<a class="pg" href="#${esc(c.p)}">${esc(lab(c.p))}</a>`:''}${c.id&&M[c.id]?`<div class="act" hidden></div>`:''}</li>`).join(''):`<li class="empty">${F==='page'?'Aucun avis sur cette page pour l’instant.':'Aucun avis pour l’instant.'}</li>`;
-  const n=ALL.length,cn=btn.querySelector('.cnt');cn.hidden=!n;cn.textContent=n};
+  lst.innerHTML=L.length?L.map(c=>`<li data-id="${esc(c.id||'')}"${TR(c)?' class="done"':''}><div class="hd"><span class="av">${esc((c.n||'?').trim().slice(0,1).toUpperCase())}</span><div><b>${esc(c.n)}${TR(c)?'<span class="trt"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3L9.5 3.5"/></svg>Traité</span>':''}</b><time>${dt(c.d)}</time></div>${c.id&&M[c.id]&&!TR(c)?`<div class="mnu"><button type="button" class="dots" aria-label="Actions sur cet avis" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></button><div class="pop" role="menu" hidden><button type="button" role="menuitem" data-a="ed">Modifier</button><button type="button" role="menuitem" class="dg" data-a="rm">Supprimer</button></div></div>`:''}</div><p class="tx">${esc(c.t).replace(/\n/g,'<br>')}${c.e?' <span class="ed">(modifié)</span>':''}</p>${F==='all'?`<a class="pg" href="#${esc(c.p)}">${esc(lab(c.p))}</a>`:''}${c.id&&M[c.id]?`<div class="act" hidden></div>`:''}</li>`).join(''):`<li class="empty">${F==='page'?'Aucun avis sur cette page pour l’instant.':'Aucun avis pour l’instant.'}</li>`;
+  const n=ALL.filter(c=>!TR(c)).length,cn=btn.querySelector('.cnt');cn.hidden=!n;cn.textContent=n};
  const load=async()=>{try{ALL=await store.list()}catch(e){ALL=[]}draw()};
  const open=o=>{pn.hidden=!o;btn.setAttribute('aria-expanded',o);document.body.classList.toggle('avis-open',o);if(o){load();setTimeout(()=>pn.querySelector('.x').focus(),50)}};
  btn.onclick=()=>open(pn.hidden);pn.querySelector('.x').onclick=()=>{open(false);btn.focus()};
