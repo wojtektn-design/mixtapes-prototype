@@ -379,7 +379,7 @@ nav.sc .in{height:80px}nav.sc .logo svg{height:70px}
 .abody{font-size:18px;line-height:1.68}
 .abody p{margin:0 0 1.1em}.abody h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:2em 0 .6em}.abody h3{font-size:21px;line-height:1.2;margin:1.6em 0 .5em}
 .abody ul,.abody ol{margin:0 0 1.1em;padding-left:1.3em}.abody li{margin:.3em 0}
-.abody a{text-decoration-color:var(--fil);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.abody a{text-decoration-color:currentColor;text-underline-offset:3px}
 .abody blockquote{margin:1.6em 0;padding:4px 0 4px 22px;border-left:3px solid var(--fil);font-style:italic}
 .abody blockquote p:last-child{margin-bottom:0}
 .abody figure{margin:2em 0}.abody figure img{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
@@ -571,6 +571,8 @@ div:has(>.mini[href^="#projet-"])>.mini{grid-template-columns:104px minmax(0,1fr
 .tag.rl::before{content:"";flex:none;width:14px;height:14px;margin-right:5px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='5.2' r='2.9'/%3E%3Cpath d='M2.4 14.2c.6-3 2.9-4.6 5.6-4.6s5 1.6 5.6 4.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='5.2' r='2.9'/%3E%3Cpath d='M2.4 14.2c.6-3 2.9-4.6 5.6-4.6s5 1.6 5.6 4.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .fhero .chips.hsub{padding-bottom:16px}
 .fhero .tag{background:rgba(255,255,255,.12)!important;color:rgba(255,255,255,.88)!important}.fhero a.tag:hover{background:rgba(255,255,255,.24)!important;color:#fff!important}
+.mlg .ahead{margin-bottom:48px}.mlg .abody h2{margin-top:40px}.mlg .abody h2:first-child{margin-top:0}
+.mlgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px;margin-bottom:56px}.mlgrid>div{min-width:0}.mlgrid h2{margin-top:0!important}.mlgrid p:last-child{margin-bottom:0}@media(max-width:600px){.mlgrid{grid-template-columns:1fr;gap:32px}}
 @media(prefers-reduced-motion:reduce){.avp .spn{animation-duration:1.6s}}
 @media(max-width:600px){.avis{height:40px;padding:0 12px;font-size:13px;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}.avp{border-left:0}}
 @media(prefers-reduced-motion:reduce){.avis{transition:none}.avp{animation:none}}
@@ -600,7 +602,7 @@ div:has(>.mini[href^="#projet-"])>.mini{grid-template-columns:104px minmax(0,1fr
 <main id="view"></main>
 
 <footer class="wrap band"><div class="in">
-  <div><p style="margin:0;max-width:26em">Mixtapes est le laboratoire commun du CNRS et de Deezer. Tutelles : Deezer, CNRS, EHESS, Université Paris Cité, Université Paris 1 Panthéon‑Sorbonne. Partenaires : ANR, Campus Condorcet, UMR Géographie‑cités.</p><p>cnrs-deezer-mixtapes@cnrs.fr</p><p style="font-size:14px;opacity:.75">©Mixtapes 2026 – <a href="https://mixtapes.cnrs.fr/mentions-legales/" target="_blank" rel="noopener">Mentions légales</a></p></div>
+  <div><p style="margin:0;max-width:26em">Mixtapes est le laboratoire commun du CNRS et de Deezer. Tutelles : Deezer, CNRS, EHESS, Université Paris Cité, Université Paris 1 Panthéon‑Sorbonne. Partenaires : ANR, Campus Condorcet, UMR Géographie‑cités.</p><p>cnrs-deezer-mixtapes@cnrs.fr</p><p style="font-size:14px;opacity:.75">©Mixtapes 2026 – <a href="#mentions-legales">Mentions légales</a></p></div>
   <div><h4>Explorer</h4><ul><li><a href="#recherche">Projets</a></li><li><a href="#publications">Publications</a></li><li><a href="#seminaire">Webinaires</a></li><li><a href="#journal">Blog</a></li></ul></div>
   <div><h4>Le labo</h4><ul><li><a href="#labo">Équipe</a></li><li><a href="#labo">Tutelles et partenaires</a></li><li><a href="#newsletter">Newsletter</a></li></ul></div>
   <div><h4>Projets</h4><ul id="fp"></ul></div>
@@ -833,6 +835,26 @@ pages.article=id=>{const a=AR.find(x=>x.id===id),x=ARX[id];if(!a||!x)return page
  </div></article>
 <section class="wrap band" style="padding-top:0"><div class="in"><div class="head"><h2>D’autres articles</h2><a href="#journal">Tout le blog →</a></div><div class="grid3" style="margin-top:24px">${oth.map(postCard).join('')}</div></div></section>`}};
 
+pages['mentions-legales']=()=>({html:`<article class="wrap band apg mlg"><div class="in">
+ <header class="ahead"><h1>Mentions légales</h1></header>
+ <div class="abody"><div class="mlgrid"><div><h2>Éditeur</h2>
+<p>Le site est géré par MIXTAPES<br>Bâtiment de recherche sud<br>UMR8504 Géographie-cités<br>5, cours des Humanités<br>93322 Aubervilliers Cedex</p>
+<p>Directeur de publication : <a href="#personne-louail">Thomas Louail</a></p></div>
+<div><h2>Hébergement</h2>
+<p>O2switch<br>Chemin des Pardiaux<br>63000 Clermont-Ferrand</p></div>
+<div><h2>Design</h2>
+<p><a href="https://www.linkedin.com/in/wojtek-t-nowak/" target="_blank" rel="noopener">Wojtek Nowak</a></p></div>
+<div><h2>Blog, rédaction et illustration</h2>
+<p><a href="https://gwenaelleramelet.ch/" target="_blank" rel="noopener">Gwenaëlle Ramelet</a></p></div></div>
+<h2>Droit d’auteur, copyright</h2>
+<p>L’ensemble de ce site relève de la législation française et internationale sur le droit d’auteur et la propriété intellectuelle. Tous les droits de reproduction sont réservés, y compris pour les documents téléchargeables et les représentations iconographiques et photographiques. Toute reprise est dès lors conditionnée à l’accord de l’auteur en vertu de l’article L.122-4 du Code de la Propriété Intellectuelle.</p>
+<p>La reproduction de tout ou partie de ce site sur un support électronique quel qu’il soit est formellement interdite sauf autorisation expresse du responsable de la publication du site de l’organisation. La reproduction des textes de ce site sur un support papier est autorisée, tout particulièrement dans un cadre pédagogique ou scolaire, sous réserve du respect des trois conditions suivantes :</p>
+<ul><li>Gratuité de la diffusion</li><li>Respect de l’intégrité des documents reproduits : pas de modification ni altération d’aucune sorte, à moins d’une autorisation du responsable de la publication du site de l’organisation.</li><li>Citation claire et lisible de la source sous la forme suivante – par exemple – : « Ce document provient du site Internet de MIXTAPES, les droits de reproduction sont réservés et strictement limités ». L’adresse Internet du site doit impérativement figurer dans la référence.</li></ul>
+<p>Les demandes d’autorisation de reproduction d’un contenu doivent être adressées au service communication de l’organisation : contact ( at ) parisgeo.cnrs.fr. La demande devra préciser le contenu visé ainsi que le site sur lequel ce dernier figurera. En outre, les informations utilisées ne doivent l’être qu’à des fins personnelles, pédagogiques, associatives ou professionnelles, toute diffusion ou utilisation à des fins commerciales ou publicitaires étant exclues.</p>
+<h2>Crédits photo</h2>
+<p>Les photos et visuels du site proviennent du fonds photographique de MIXTAPES et sont – sauf mention explicite – la propriété de cette dernière. Leur reproduction est strictement interdite.</p>
+<p>Ce site web de service public a un but non commercial. L’utilisateur est invité – sous sa propre responsabilité – à vérifier que la réutilisation des images dans le cas de son activité est licite.</p></div>
+ </div></article>`});
 pages.labo=()=>({html:`<header class="themes wrap band"><div class="in">
  <h1 class="ph1">Le labo</h1><p class="lead">Une équipe pluridisciplinaire, entre sciences humaines et sociales, informatique et physique statistique des systèmes complexes. Mixtapes est un lieu d’expérimentation autour des méthodes mixtes.</p>
  <div class="facts"><div><span>Laboratoire commun</span>CNRS et Deezer</div><div><span>Nos tutelles</span><a href="https://www.deezer.com/fr/" target="_blank" rel="noopener">Deezer</a>, <a href="https://www.cnrs.fr/fr" target="_blank" rel="noopener">CNRS</a>, <a href="https://www.ehess.fr/fr" target="_blank" rel="noopener">EHESS</a>, <a href="https://u-paris.fr/" target="_blank" rel="noopener">Université Paris Cité</a>, <a href="https://www.pantheonsorbonne.fr/" target="_blank" rel="noopener">Université Paris 1 Panthéon‑Sorbonne</a></div><div><span>Nos partenaires</span><a href="https://anr.fr/" target="_blank" rel="noopener">ANR</a>, Campus Condorcet, <a href="https://geographie-cites.cnrs.fr/" target="_blank" rel="noopener">UMR Géographie‑cités</a></div><div><span>Nous contacter</span>cnrs-deezer-mixtapes@cnrs.fr</div></div>
@@ -944,7 +966,7 @@ function route(){let h=location.hash.slice(1);if(h==='newsletter'){if(!$('#newsl
  const pg=m?pages[key](m[2]):pages[key]();
  const apply=()=>{stopSpec();stopPlayer();view.innerHTML=pg.html;pg.mount&&pg.mount();scrollTo({top:0,behavior:'instant'});
   document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.dataset.s===(SECT[key]||(key==='accueil'?'accueil':''))));$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
-  document.title=(key==='accueil'?'Mixtapes':((m&&key==='article'&&AR.find(a=>a.id===m[2])?.ti)||(m&&(PR.find(p=>p.id===m[2])||P(m[2])||{}).k)||(m&&P(m[2])?.n)||$('.menu a.on')?.textContent||'Mixtapes')+' · Mixtapes')};
+  document.title=(key==='accueil'?'Mixtapes':((m&&key==='article'&&AR.find(a=>a.id===m[2])?.ti)||(m&&(PR.find(p=>p.id===m[2])||P(m[2])||{}).k)||(m&&P(m[2])?.n)||(key==='mentions-legales'&&'Mentions légales')||$('.menu a.on')?.textContent||'Mixtapes')+' · Mixtapes')};
  if(first||reduce||!document.startViewTransition){apply();if(!first&&!reduce)view.classList.remove('fade'),void view.offsetWidth,view.classList.add('fade')}else document.startViewTransition(apply);first=false}
 addEventListener('hashchange',route);
 
