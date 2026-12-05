@@ -543,6 +543,10 @@ div:has(>.mini[href^="#projet-"])>.mini{grid-template-columns:104px minmax(0,1fr
 .fdd svg{position:absolute;right:14px;top:50%;width:16px;height:16px;margin-top:-8px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;color:var(--ink)}
 .fdd.on svg{color:var(--bg)}
 }
+@media(max-width:600px){
+.row:not(.ses) .pb+.acts{margin-top:20px}
+.row.ses .vthumb{order:1;margin:4px 0 4px}.row.ses>div:not(.y):not(.vthumb){order:2}
+}
 @media(prefers-reduced-motion:reduce){.avp .spn{animation-duration:1.6s}}
 @media(max-width:600px){.avis{height:40px;padding:0 12px;font-size:13px;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}.avp{border-left:0}}
 @media(prefers-reduced-motion:reduce){.avis{transition:none}.avp{animation:none}}
