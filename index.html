@@ -573,6 +573,17 @@ div:has(>.mini[href^="#projet-"])>.mini{grid-template-columns:104px minmax(0,1fr
 .fhero .tag{background:rgba(255,255,255,.12)!important;color:rgba(255,255,255,.88)!important}.fhero a.tag:hover{background:rgba(255,255,255,.24)!important;color:#fff!important}
 .mlg .ahead{margin-bottom:48px}.mlg .abody h2{margin-top:40px}.mlg .abody h2:first-child{margin-top:0}
 .mlgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px;margin-bottom:56px}.mlgrid>div{min-width:0}.mlgrid h2{margin-top:0!important}.mlgrid p:last-child{margin-bottom:0}@media(max-width:600px){.mlgrid{grid-template-columns:1fr;gap:32px}}
+html.mlo{overflow:hidden}
+.mlm{border:0;padding:0;margin:auto;width:min(960px,calc(100vw - 48px));height:min(860px,calc(100dvh - 48px));max-width:none;max-height:none;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden}
+.mlm[open]{display:block;animation:mlmin .28s cubic-bezier(.2,.8,.2,1)}
+.mlm::backdrop{background:rgba(10,10,10,.55);backdrop-filter:blur(2px)}
+.mlm .sc{height:100%;overflow:auto;overscroll-behavior:contain;padding:64px 80px 72px}
+.mlm h1{font-size:clamp(32px,4vw,56px);line-height:1.05;margin:0 64px 48px 0}
+.mlm .x{position:absolute;top:20px;right:20px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.mlm .x:hover{background:var(--ink);color:var(--bg)}.mlm .x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@keyframes mlmin{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:600px){.mlm{width:100vw;height:100dvh;border-radius:0}.mlm .sc{padding:72px 20px 48px}.mlm .x{top:16px;right:16px}}
+@media(prefers-reduced-motion:reduce){.mlm[open]{animation:none}}
 @media(prefers-reduced-motion:reduce){.avp .spn{animation-duration:1.6s}}
 @media(max-width:600px){.avis{height:40px;padding:0 12px;font-size:13px;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}.avp{border-left:0}}
 @media(prefers-reduced-motion:reduce){.avis{transition:none}.avp{animation:none}}
@@ -602,7 +613,7 @@ div:has(>.mini[href^="#projet-"])>.mini{grid-template-columns:104px minmax(0,1fr
 <main id="view"></main>
 
 <footer class="wrap band"><div class="in">
-  <div><p style="margin:0;max-width:26em">Mixtapes est le laboratoire commun du CNRS et de Deezer. Tutelles : Deezer, CNRS, EHESS, Université Paris Cité, Université Paris 1 Panthéon‑Sorbonne. Partenaires : ANR, Campus Condorcet, UMR Géographie‑cités.</p><p>cnrs-deezer-mixtapes@cnrs.fr</p><p style="font-size:14px;opacity:.75">©Mixtapes 2026 – <a href="#mentions-legales">Mentions légales</a></p></div>
+  <div><p style="margin:0;max-width:26em">Mixtapes est le laboratoire commun du CNRS et de Deezer. Tutelles : Deezer, CNRS, EHESS, Université Paris Cité, Université Paris 1 Panthéon‑Sorbonne. Partenaires : ANR, Campus Condorcet, UMR Géographie‑cités.</p><p>cnrs-deezer-mixtapes@cnrs.fr</p><p style="font-size:14px;opacity:.75">©Mixtapes 2026 – <a href="#mentions-legales" data-mlm>Mentions légales</a></p></div>
   <div><h4>Explorer</h4><ul><li><a href="#recherche">Projets</a></li><li><a href="#publications">Publications</a></li><li><a href="#seminaire">Webinaires</a></li><li><a href="#journal">Blog</a></li></ul></div>
   <div><h4>Le labo</h4><ul><li><a href="#labo">Équipe</a></li><li><a href="#labo">Tutelles et partenaires</a></li><li><a href="#newsletter">Newsletter</a></li></ul></div>
   <div><h4>Projets</h4><ul id="fp"></ul></div>
@@ -1086,6 +1097,17 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
   if(sel.options.length!==opts.length||[...sel.options].some((o,i)=>o.text!==opts[i]))sel.innerHTML=opts.map(t=>'<option>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>').join('');
   if(sel.selectedIndex!==cur)sel.selectedIndex=cur;w.classList.toggle('on',cur>0)});
  let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;sync()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});sync()})();
+(()=>{const d=document.createElement('dialog');d.className='mlm';d.setAttribute('aria-labelledby','mlm-t');
+ const t=document.createElement('div');t.innerHTML=pages['mentions-legales']().html;const body=t.querySelector('.abody');
+ d.innerHTML='<button class="x" type="button" aria-label="Fermer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><div class="sc"><h1 id="mlm-t">Mentions légales</h1><div class="abody mlg"></div></div>';
+ d.querySelector('.abody').innerHTML=body?body.innerHTML:'';document.body.appendChild(d);
+ const close=()=>d.close();d.querySelector('.x').addEventListener('click',close);
+ d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('close',()=>document.documentElement.classList.remove('mlo'));
+ d.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)close()});
+ const open=()=>{document.documentElement.classList.add('mlo');d.showModal();d.querySelector('.sc').scrollTop=0;d.querySelector('.x').focus()};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[data-mlm]');if(!a)return;e.preventDefault();open()});
+ if(location.hash==='#mentions-legales'){history.replaceState(null,'','#accueil');route();open()}
+})();
 route();
 }
 navlogo();</script>
