@@ -828,15 +828,15 @@ pages.personne=id=>{const q=P(id);if(!q)return pages.labo();const prj=PR.filter(
  <div class="cols" style="align-items:start">
   <div style="display:grid;gap:20px"><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><span class="av" style="width:128px;height:128px;border-radius:50%;overflow:hidden;position:relative;flex:none">${avatar(q)}</span><div class="phn"><span class="badge">${ROLE[q.r]}</span><h1 style="font-size:clamp(40px,6vw,80px);margin-top:12px">${esc(q.n)}</h1></div></div>
   ${q.t?`<p style="margin:0;font-weight:600;font-size:18px">${esc(cap(q.t))}</p>`:''}<p class="bio">${esc(q.b)}</p>${note('Titre et bio reprennent le site actuel, reformulés : le texte exact reste à recoller. La photo sera reprise telle quelle.')}
-  <p style="margin:0;color:var(--soft)">${prj.length} projet${prj.length>1?'s':''} · ${pubs.length} publication${pubs.length>1?'s':''}${ses.length?' · '+ses.length+' séance'+(ses.length>1?'s':'')+' au webinaire':''}</p>
+  ${(()=>{const k=[prj.length?prj.length+' projet'+(prj.length>1?'s':''):'',pubs.length?pubs.length+' publication'+(pubs.length>1?'s':''):'',ses.length?ses.length+' séance'+(ses.length>1?'s':'')+' au webinaire':''].filter(Boolean);return k.length?`<p style="margin:0;color:var(--soft)">${k.join(' · ')}</p>`:''})()}
   ${q.u?`<div class="ctas"><a class="btn ghost" href="${q.u}" target="_blank" rel="noopener">En savoir plus ↗</a></div>`:''}</div>
   <aside class="mix" aria-label="Sa mixtape"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:${c}">Sa mixtape</b><span style="font-size:14px;color:#c9c4bb">sur Deezer</span></div>${DZ_OK&&dzId(q.mx,q.id)?`<iframe class="dz" title="Mixtape de ${esc(q.n)} sur Deezer" src="https://widget.deezer.com/widget/dark/playlist/${dzId(q.mx,q.id)}" allow="encrypted-media; clipboard-write" loading="lazy"></iframe>`:`<div class="wave">${bars(c,q.i*7+3,'#141414').replace(/fill="#141414" opacity/g,'fill="'+c+'" opacity')}</div><a class="btn" href="${q.mx}" target="_blank" rel="noopener" style="background:${c};color:#fff;justify-self:start">▶ Écouter la mixtape de ${esc(q.n.split(' ')[0])}</a>`}</aside>
  </div>
  ${prj.length?`<div class="sec"><h2>Ses projets</h2><div class="pminis">${prj.map(p=>`<a class="pmini" href="#projet-${p.id}" aria-label="${esc(p.k)}" title="${esc(p.k)} · ${esc(yrs(p))}"><div class="art">${art(p.c,p.sd)}</div></a>`).join('')}</div></div>`:''}
- <div class="cols sec">
-  <div><h2>Ses publications</h2>${pubs.length?pubs.map(u=>mini(u.y,u.ti,'#publications',u.t).replace('<a class="mini"','<a class="mini" data-gopu="'+PU.indexOf(u)+'"')).join(''):'<p style="color:var(--soft)">Aucune publication reliée pour l’instant.</p>'}</div>
-  <div><h2>Au webinaire</h2>${ses.length?ses.map(s=>mini(fd(s.d).slice(-4),s.ti,'#seminaire',s.d>=TODAY?'À venir':'Passée')).join(''):'<p style="color:var(--soft)">Aucune séance reliée pour l’instant.</p>'}</div>
- </div></div></section>`}};
+ ${pubs.length||ses.length?`<div class="cols sec">
+  ${pubs.length?`<div><h2>Ses publications</h2>${pubs.map(u=>mini(u.y,u.ti,'#publications',u.t).replace('<a class="mini"','<a class="mini" data-gopu="'+PU.indexOf(u)+'"')).join('')}</div>`:''}
+  ${ses.length?`<div><h2>Au webinaire</h2>${ses.map(s=>mini(fd(s.d).slice(-4),s.ti,'#seminaire',s.d>=TODAY?'À venir':'Passée')).join('')}</div>`:''}
+ </div>`:''}</div></section>`}};
 
 /* ---------- comportements ---------- */
 let stopSpec=()=>{},stopPlayer=()=>{};
