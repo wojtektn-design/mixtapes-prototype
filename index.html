@@ -523,8 +523,6 @@ div:has(>.mini[href^="#projet-"])>.mini{grid-template-columns:104px minmax(0,1fr
 .abody a,.refs a,.refs .ti,.refs .so,.row a{overflow-wrap:anywhere}
 .avis{width:48px;height:48px;padding:0;justify-content:center;gap:0}.avis>span{display:none}.avis svg{width:20px;height:20px}
 .avis .cnt{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;font-size:11px;box-shadow:0 0 0 2px var(--bg)}
-.filters .chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-block:2px;scroll-padding-inline:max(5vw,16px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
-.filters .chips::-webkit-scrollbar{display:none}.filters .chip,.filters .flabel{flex:none}.filters .flabel{width:auto;margin-right:4px}
 .fhero .in{gap:0}.fhero .in>div:not(.art){display:contents}
 .fhero .crumb{order:-2}.fhero .art{order:-1;aspect-ratio:2/1;margin:20px 0 24px;border-radius:16px}
 .tgrid{grid-template-columns:minmax(0,1fr)}.tgrid button{min-height:0!important;gap:8px!important;padding:18px 20px}.tgrid b{hyphens:auto;overflow-wrap:anywhere}
@@ -535,6 +533,16 @@ div:has(>.mini[href^="#projet-"])>.mini{grid-template-columns:104px minmax(0,1fr
 .tip::after{display:none}
 }
 @media(max-width:900px){nav .in{height:104px}nav.sc .in{height:64px}nav.sc{margin-bottom:40px}.logo svg{height:72px;transition:height .45s cubic-bezier(.3,.7,.2,1)}nav.sc .logo svg{height:44px}}
+.fdd{display:none}
+@media(max-width:600px){
+.filters .chips{flex-wrap:nowrap;gap:12px}.filters .chips>.chip{display:none}.filters .flabel{flex:none;width:56px}
+.fdd{display:block;position:relative;flex:1;min-width:0}
+.fdd select{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0 40px 0 16px;border:0;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--bg);color:var(--ink);font:500 15px/1 Figtree,sans-serif;text-overflow:ellipsis;cursor:pointer}
+.fdd.on select{background:var(--ink);color:var(--bg)}
+.fdd select:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.fdd svg{position:absolute;right:14px;top:50%;width:16px;height:16px;margin-top:-8px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;color:var(--ink)}
+.fdd.on svg{color:var(--bg)}
+}
 @media(prefers-reduced-motion:reduce){.avp .spn{animation-duration:1.6s}}
 @media(max-width:600px){.avis{height:40px;padding:0 12px;font-size:13px;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}.avp{border-left:0}}
 @media(prefers-reduced-motion:reduce){.avis{transition:none}.avp{animation:none}}
@@ -1021,6 +1029,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  frm.onsubmit=async e=>{e.preventDefault();const c={n:frm.n.value.trim(),t:frm.t.value.trim(),p:cur(),d:new Date().toISOString()};if(!c.n||!c.t)return;ls.set(NK,c.n);const b=frm.querySelector('[type=submit]'),done=ld(b,'Publication…'),er=frm.querySelector('.err'),un=()=>{frm.n.disabled=frm.t.disabled=false};frm.n.disabled=frm.t.disabled=true;if(er)er.remove();
   try{await store.add(c);frm.t.value='';await load();done();un();const ok=b.innerHTML;b.innerHTML='<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Publié';b.classList.add('okd');setTimeout(()=>{b.innerHTML=ok;b.classList.remove('okd')},1600)}catch(err){done();un();frm.querySelector('.ft').insertAdjacentHTML('beforebegin','<p class="err">Échec de l’envoi, réessayez.</p>')}};
  load()})();
+(()=>{const sync=()=>document.querySelectorAll('.filters .chips').forEach(row=>{const ch=[...row.querySelectorAll('.chip')];if(!ch.length)return;
+  let w=row.querySelector('.fdd');if(!w){w=document.createElement('label');w.className='fdd';w.innerHTML='<select></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';row.append(w);
+   const lb=row.querySelector('.flabel');w.querySelector('select').setAttribute('aria-label',lb?lb.textContent:'Filtre');
+   w.querySelector('select').addEventListener('change',e=>{const b=[...row.querySelectorAll('.chip')][e.target.selectedIndex];if(b)b.click()})}
+  const sel=w.querySelector('select'),opts=ch.map(b=>b.textContent.trim()),cur=Math.max(0,ch.findIndex(b=>b.getAttribute('aria-pressed')==='true'));
+  if(sel.options.length!==opts.length||[...sel.options].some((o,i)=>o.text!==opts[i]))sel.innerHTML=opts.map(t=>'<option>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>').join('');
+  if(sel.selectedIndex!==cur)sel.selectedIndex=cur;w.classList.toggle('on',cur>0)});
+ let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;sync()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});sync()})();
 route();
 }
 navlogo();</script>
