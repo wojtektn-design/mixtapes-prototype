@@ -668,6 +668,15 @@ div.next{background-image:var(--papier-l),radial-gradient(ellipse 55% 65% at 50%
 .wpan .mini.nolink .agw.c{grid-column:3;grid-row:1/3;align-self:center}}
 .agc .cal{width:17.5px;height:17.5px}
 @media(max-width:700px){.wpan .mini.nolink .agw.c{top:50%;margin-top:-20px}}
+.cloud text,.cloud circle[data-n]{pointer-events:all;cursor:pointer}.cloud text{stroke:transparent;stroke-width:10px;paint-order:stroke}
+.cloud circle[data-n]{transition:opacity 1s ease var(--d),transform .25s cubic-bezier(.2,.7,.2,1)}
+.cloud svg.in circle[data-n]{opacity:1!important}
+.cloud svg.in circle.on{transform:scale(1.5);stroke:#fff;stroke-width:1.6px;paint-order:stroke}.cloud svg.in text.on{opacity:1}
+.atip{position:fixed;z-index:70;width:max-content;max-width:260px;padding:12px 14px;border-radius:14px;background:#fff;color:#141414;box-shadow:0 10px 30px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06);font:400 13px/1.4 Figtree,sans-serif;opacity:0;transform:translateY(4px);transition:opacity .16s,transform .16s;pointer-events:none}
+.atip.on{opacity:1;transform:none;pointer-events:auto}.atip .hd{display:flex;align-items:center;gap:12px}.atip .av{flex:none;width:52px;height:52px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font:700 16px/1 Figtree,sans-serif;overflow:hidden;position:relative}.atip .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.atip b{display:block;font:700 15px/1.25 Figtree,sans-serif;margin-bottom:2px}.atip .g{display:block;color:#6b665e}
+.atip a{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-weight:600;color:#141414;text-decoration:underline;text-underline-offset:3px}.atip a svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cloud svg.in text.out{opacity:0!important}
 @media(prefers-reduced-motion:reduce){.mlm[open]{animation:none}}
 @media(prefers-reduced-motion:reduce){.avp .spn{animation-duration:1.6s}}
 @media(max-width:600px){.avis{height:40px;padding:0 12px;font-size:13px;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}.avp{border-left:0}}
@@ -1010,19 +1019,27 @@ function cloud(){const sv=$('#cloud');if(!sv)return;const r=rng(41),P=[];
  [[196,318],[262,352],[292,262],[300,216],[334,188]].forEach(([x,y])=>P.push({x,y}));
  for(let t=0;t<9000&&P.length<112;t++){const u=r(),x=250+u*480,h=60+u*185,y=292+(r()+r()+r()-1.5)/1.5*h-u*14;if(r()>.18+u*.82)continue;if(ok(x,y,15.5))P.push({x,y})}
  P.forEach(p=>{p.c=r()<.24?'w':'y'});P[0].c='w';P[1].c='w';
- const NM=['Mavis Staples','Naps','Serge Gainsbourg','Coolio','Bloc Party','John Williams','Pix’L','Larry','HIBA','Shaggy','Gambino','Alex Gopher','Archive'],L=[];
+ const NM=['Mavis Staples','Aya Nakamura','Serge Gainsbourg','Oum Kalthoum','Daft Punk','Nina Simone','Kassav’','Rosalía','Fela Kuti','Billie Holiday','Naps','Björk','Johann Sebastian Bach','Dolly Parton','Bad Bunny','Cesária Évora','Bloc Party','Angèle','Danyèl Waro','John Williams'],NV=8,L=[];
  const hit=(B,q)=>B[0]<q[2]&&q[0]<B[2]&&B[1]<q[3]&&q[1]<B[3];
  const box=(p,n,k)=>{const w=n.length*6.3+4,h=14;return k===0?[p.x+11,p.y-h/2,p.x+11+w,p.y+h/2]:k===1?[p.x-11-w,p.y-h/2,p.x-11,p.y+h/2]:k===2?[p.x-w/2,p.y-12-h,p.x+w/2,p.y-12]:[p.x-w/2,p.y+12,p.x+w/2,p.y+12+h]};
  const cand=P.filter(p=>p.x<585&&p.y>70&&p.y<430).sort((a,b)=>a.x-b.x);
- NM.forEach((n,i)=>{const from=Math.floor(i*cand.length/NM.length);for(let j=0;j<cand.length;j++){const p=cand[(from+j)%cand.length];if(p.n)continue;if(L.some(l=>Math.hypot(l.p.x-p.x,l.p.y-p.y)<62))continue;
-   for(const k of [3,2,1,0]){const B=box(p,n,k);if(B[0]<150)continue;if(P.some(q=>q!==p&&hit(B,[q.x-9,q.y-9,q.x+9,q.y+9]))||L.some(l=>hit(B,l.B)))continue;p.n=n;L.push({p,B,k,n});return}}});
+ NM.slice(0,NV).forEach((n,i)=>{const from=Math.floor(i*cand.length/NV);for(let j=0;j<cand.length;j++){const p=cand[(from+j)%cand.length];if(p.n)continue;if(L.some(l=>Math.hypot(l.p.x-p.x,l.p.y-p.y)<62))continue;
+   for(const k of [3]){const B=box(p,n,k);if(B[0]<150)continue;if(P.some(q=>q!==p&&hit(B,[q.x-7,q.y-7,q.x+7,q.y+7]))||L.some(l=>hit(B,l.B)))continue;p.n=n;L.push({p,B,k,n});return}}});
  P.forEach(p=>{p.o=r()<.45?.5+r()*.22:.95});
- const pts=P.map((p,i)=>`<circle class="${p.c}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7.2" style="--o:${p.o.toFixed(2)};--d:${p.dl=(150+r()*2700)|0}ms"/>`).join('');
+ const pts=P.map((p,i)=>`<circle class="${p.c}"${p.n?` data-n="${esc(p.n)}"`:''} cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7.2" style="--o:${p.o.toFixed(2)};--d:${p.dl=(150+r()*2700)|0}ms"/>`).join('');
  const labs=L.map(l=>{const B=l.B,x=l.k===0?B[0]:l.k===1?B[2]:(B[0]+B[2])/2;return `<text class="${l.p.c}" x="${x.toFixed(1)}" y="${(B[3]-3).toFixed(1)}" text-anchor="${l.k===0?'start':l.k===1?'end':'middle'}" style="--d:${l.p.dl+450}ms">${esc(l.n)}</text>`}).join('');
  sv.innerHTML=`<g class="lk2"></g>${pts}${labs}`;
  requestAnimationFrame(()=>sv.classList.add('in'));
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const G=sv.querySelector('.lk2'),CS=[...sv.querySelectorAll('circle')],NS='http://www.w3.org/2000/svg';let last=-1;
+ {const TX=[...sv.querySelectorAll('text')];L.forEach((l,i)=>l.t=TX[i]);const pool=NM.filter(n=>!L.some(l=>l.n===n));
+  const swap=()=>{if(!sv.isConnected){clearInterval(iv);return}if(document.hidden||!pool.length)return;const li=L.findIndex(l=>!l.t.classList.contains('on'));if(li<0)return;
+   const n=pool[0],free=cand.filter(p=>!p.n||p===L[li].p).sort(()=>Math.random()-.5);let np,B;const others=L.filter((_,i)=>i!==li);
+   for(const p of free){if(others.some(l=>Math.hypot(l.p.x-p.x,l.p.y-p.y)<62))continue;const b=box(p,n,3);if(b[0]<150)continue;if(P.some(q=>q!==p&&hit(b,[q.x-7,q.y-7,q.x+7,q.y+7]))||others.some(l=>hit(b,l.B)))continue;np=p;B=b;break}
+   if(!np){pool.push(pool.shift());return}pool.shift();const old=L.splice(li,1)[0];pool.push(old.n);old.t.style.setProperty('--d','0ms');old.t.classList.add('out');const oc=CS[P.indexOf(old.p)];oc.style.setProperty('--d','0ms');oc.removeAttribute('data-n');old.p.n=null;setTimeout(()=>old.t.remove(),1000);
+   np.n=n;const t=document.createElementNS(NS,'text');t.setAttribute('class',np.c+' out');t.setAttribute('x',((B[0]+B[2])/2).toFixed(1));t.setAttribute('y',(B[3]-3).toFixed(1));t.setAttribute('text-anchor','middle');t.style.setProperty('--d','0ms');t.textContent=n;sv.appendChild(t);
+   const nc=CS[P.indexOf(np)];nc.style.setProperty('--d','0ms');nc.setAttribute('data-n',n);L.push({p:np,B,k:3,n,t});setTimeout(()=>t.classList.remove('out'),500)};
+  const iv=setInterval(swap,2600)}
  const X=(a,b,c,d)=>{const o=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);if(a===c||a===d||b===c||b===d)return false;return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0};
  const near=(a,b,q)=>{const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((q.x-a.x)*dx+(q.y-a.y)*dy)/(dx*dx+dy*dy)));return Math.hypot(a.x+dx*t-q.x,a.y+dy*t-q.y)};
  const pulse=(c,d)=>c.animate([{transform:'scale(1)'},{transform:'scale(1.28)',offset:.18},{transform:'scale(1)',offset:.4},{transform:'scale(1.14)',offset:.58},{transform:'scale(1)'}],{duration:1500,delay:d,easing:'ease-out'});
@@ -1263,6 +1280,23 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('.agb');documen
  if(b){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.querySelectorAll('.agb[aria-expanded=true]').forEach(x=>{x.setAttribute('aria-expanded','false');x.nextElementSibling.hidden=true;x.focus()})});
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[href="#accueil"]');if(!a||ev.defaultPrevented||ev.metaKey||ev.ctrlKey)return;const h=location.hash;if(h===''||h==='#'||h==='#accueil'){ev.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+(()=>{const A={'Mavis Staples':['Soul, gospel','Soul, gospel','États‑Unis','United States','depuis les années 1950','since the 1950s'],'Aya Nakamura':['Pop, R&B','Pop, R&B','France','France','depuis 2014','since 2014'],'Serge Gainsbourg':['Chanson','Chanson','France','France','1958 – 1991','1958 – 1991'],'Oum Kalthoum':['Musique arabe','Arabic music','Égypte','Egypt','années 1920 – 1973','1920s – 1973'],'Daft Punk':['Électro','Electronic','France','France','1993 – 2021','1993 – 2021'],'Nina Simone':['Jazz, soul','Jazz, soul','États‑Unis','United States','1954 – 2003','1954 – 2003'],'Kassav’':['Zouk','Zouk','Guadeloupe, Martinique','Guadeloupe, Martinique','depuis 1979','since 1979'],'Rosalía':['Flamenco, pop','Flamenco, pop','Espagne','Spain','depuis 2017','since 2017'],'Fela Kuti':['Afrobeat','Afrobeat','Nigeria','Nigeria','1958 – 1997','1958 – 1997'],'Billie Holiday':['Jazz','Jazz','États‑Unis','United States','1930 – 1959','1930 – 1959'],'Naps':['Rap','Rap','France','France','depuis les années 2010','since the 2010s'],'Björk':['Pop expérimentale','Experimental pop','Islande','Iceland','depuis 1993','since 1993'],'Johann Sebastian Bach':['Baroque','Baroque','Allemagne','Germany','1685 – 1750','1685 – 1750'],'Dolly Parton':['Country','Country','États‑Unis','United States','depuis les années 1960','since the 1960s'],'Bad Bunny':['Reggaeton','Reggaeton','Porto Rico','Puerto Rico','depuis 2016','since 2016'],'Cesária Évora':['Morna','Morna','Cap‑Vert','Cape Verde','années 1960 – 2011','1960s – 2011'],'Bloc Party':['Rock indépendant','Indie rock','Royaume‑Uni','United Kingdom','depuis les années 2000','since the 2000s'],'Angèle':['Pop','Pop','Belgique','Belgium','depuis 2017','since 2017'],'Danyèl Waro':['Maloya','Maloya','La Réunion','Réunion','depuis les années 1980','since the 1980s'],'John Williams':['Musique de film','Film music','États‑Unis','United States','depuis les années 1960','since the 1960s']};
+ const DZ={},Q='#cloud text,#cloud circle[data-n]';let tip,cur,tm,seq=0;
+ // visuel et lien de l'artiste : recherche publique Deezer (JSONP), sinon initiales
+ const dz=(n,cb)=>{if(DZ[n]!==undefined){if(DZ[n])cb(DZ[n]);return}DZ[n]=0;const k='dzcb'+(++seq),sc=document.createElement('script');window[k]=d=>{delete window[k];sc.remove();const a=d&&d.data&&d.data.find(x=>x.name.toLowerCase()===n.replace('’',"'").toLowerCase());if(a){DZ[n]={img:a.picture_medium,url:a.link};cb(DZ[n])}};sc.onerror=()=>sc.remove();sc.src='https://api.deezer.com/search/artist?limit=5&output=jsonp&callback='+k+'&q='+encodeURIComponent(n.replace('’',"'"));document.head.appendChild(sc)};
+ const parts=e=>{const sv=e.closest('svg'),n=e.dataset.n||e.textContent;return{n,c:[...sv.querySelectorAll('circle[data-n]')].find(c=>c.dataset.n===n),t:[...sv.querySelectorAll('text')].find(t=>t.textContent===n)}};
+ const hide=()=>{if(tip)tip.classList.remove('on');if(cur){cur.c&&cur.c.classList.remove('on');cur.t&&cur.t.classList.remove('on')}cur=null};
+ const show=e=>{clearTimeout(tm);const p=parts(e);if(cur&&cur.n===p.n)return;hide();cur=p;p.c&&p.c.classList.add('on');p.t&&p.t.classList.add('on');
+  if(!tip){tip=document.createElement('div');tip.className='atip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);tip.onmouseenter=()=>clearTimeout(tm);tip.onmouseleave=()=>{tm=setTimeout(hide,150)}}
+  const n=p.n,a=A[n],en=document.documentElement.lang==='en',ini=n.split(/[ ’']/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+  tip.innerHTML='<div class="hd"><span class="av">'+esc(ini)+'</span><div><b>'+esc(n)+'</b>'+(a?'<span class="g">'+a[en?1:0]+' · '+a[en?3:2]+'</span><span class="g">'+a[en?5:4]+'</span>':'')+'</div></div><a href="https://www.deezer.com/search/'+encodeURIComponent(n)+'" target="_blank" rel="noopener">'+(en?'Listen on Deezer':'Écouter sur Deezer')+'<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8l6-6M3.5 2H8v4.5"/></svg></a>';
+  dz(n,d=>{if(!cur||cur.n!==n)return;if(d.img){const im=new Image();im.alt='';im.onload=()=>{const av=tip.querySelector('.av');if(av&&cur&&cur.n===n)av.appendChild(im)};im.src=d.img}if(d.url)tip.querySelector('a').href=d.url});
+  const rc=(p.c||e).getBoundingClientRect(),rt=(p.t||e).getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=rc.left+rc.width/2-w/2,y=Math.max(rc.bottom,rt.bottom)+8;x=Math.max(8,Math.min(innerWidth-w-8,x));if(y+h>innerHeight-8)y=rc.top-h-10;tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.add('on')};
+ const hit=e=>e.target.closest&&e.target.closest(Q);
+ document.addEventListener('mouseover',e=>{const t=hit(e);if(t)show(t)});
+ document.addEventListener('mouseout',e=>{if(hit(e)&&!matchMedia('(hover:none)').matches)tm=setTimeout(hide,150)});
+ document.addEventListener('click',e=>{const t=hit(e);if(t)show(t);else if(!e.target.closest('.atip'))hide()});
+ addEventListener('scroll',hide,{passive:true});addEventListener('hashchange',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})})();
 route();
 }
 navlogo();</script>
