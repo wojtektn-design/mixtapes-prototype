@@ -27,6 +27,7 @@ h1{font:700 clamp(30px,4vw,44px)/1.1 Figtree,sans-serif;letter-spacing:-.02em;ma
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft)}
 .badge{display:inline-flex;align-items:center;gap:6px;font:600 12px Figtree;background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px}
 .badge i{width:7px;height:7px;border-radius:50%;background:var(--fil)}
+.cap{font-size:14px;color:var(--soft);margin:10px 4px 0}.cap b{color:var(--ink)}
 .card h3{font:700 22px/1.15 Figtree;letter-spacing:-.01em;margin:10px 0 0}
 </style>
 </head>
@@ -34,7 +35,7 @@ h1{font:700 clamp(30px,4vw,44px)/1.1 Figtree,sans-serif;letter-spacing:-.02em;ma
 
 <div class="wrap">
 <h1>Visuels des cartes projet</h1>
-<p class="intro">Les sept gabarits retenus pour les visuels des cartes projet, montrés sur trois projets. Ils gardent leur numéro d’origine. Tous utilisent les couleurs du logo et le nom du projet, sans dates ni statut.</p>
+<p class="intro">En tête, cinq pistes propres à RECORDS, d’après son ancien logo. Les sept gabarits retenus pour les visuels des cartes projet, montrés sur trois projets. Ils gardent leur numéro d’origine. Tous utilisent les couleurs du logo et le nom du projet, sans dates ni statut.</p>
 <div id="out"></div>
 </div>
 <script>
@@ -158,7 +159,19 @@ OPT.unshift(
  ['13','Le cadre et le damier','Un aplat de couleur, un cartouche encadré façon étiquette technique, et un damier qui s’éteint en bas.',v13],
  ['14','La grille en perspective','La grille qui fuit vers l’horizon des cassettes informatiques des années 80, avec une étiquette noire en bandeau.',v14]);
 {const KEEP=['9','10','12','13','14','6','2'];const o=KEEP.map(n=>OPT.find(x=>x[0]===n));OPT.length=0;OPT.push(...o)}
-document.getElementById('out').innerHTML=OPT.map(([n,t,w,f])=>`<section class="opt"><header><span class="num">${n}</span><h2>${t}</h2></header><p class="why">${w}</p><div class="grid">${PR.map((p,i)=>card(p,f(p,i))).join('')}</div></section>`).join('');
+// RECORDS : d'après l'ancien logo (mot traversant un disque, le O en macaron-globe)
+const globe=(x,y,r,c,w=1.8)=>`<g fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${r}"/><ellipse cx="${x}" cy="${y}" rx="${(r*.45).toFixed(1)}" ry="${r}"/><path d="M${x} ${y-r}V${y+r}M${x-r} ${y}H${x+r}M${(x-r*.87).toFixed(1)} ${(y-r*.5).toFixed(1)}H${(x+r*.87).toFixed(1)}M${(x-r*.87).toFixed(1)} ${(y+r*.5).toFixed(1)}H${(x+r*.87).toFixed(1)}"/></g>`;
+const rings=(x,y,a,b,st,c,w,op=1)=>{let o='';for(let r=a;r<=b;r+=st)o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${op}"/>`;return o};
+const word=(cx,base,fs,ink,lab,gl)=>{const r=fs*.375,cy=base-fs*.36,g=fs*.045;return T((cx-r-g).toFixed(1),base,'REC',fs,ink,'font-weight="700" text-anchor="end" letter-spacing="-1"')+T((cx+r+g).toFixed(1),base,'RDS',fs,ink,'font-weight="700" letter-spacing="-1"')+`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${lab}"/>`+globe(cx,+cy.toFixed(1),+(r*.62).toFixed(1),gl,fs*.024)};
+const rA=(bg,ln,ink,lab,gl)=>{const cy=135,base=cy+30.5;return svg(bg,`<clipPath id="ra${bg.slice(1)}"><path d="M0 0H${W}V${cy-48}H0zM0 ${cy+48}H${W}V${H}H0z"/></clipPath><g clip-path="url(#ra${bg.slice(1)})">${rings(240,cy,58,190,15,ln,2.4)}</g>`+word(240,base,86,ink,lab,gl))};
+const rB=()=>{const cx=356,cy=135;return svg(K,rings(cx,cy,74,230,11,'#fff',1.4,.22)+rings(cx,cy,118,118,1,O,3)+`<circle cx="${cx}" cy="${cy}" r="62" fill="${O}"/>`+globe(cx,cy,40,'#fff',2.4)+T(24,246,'RECORDS',46,'#fff','font-weight="700" letter-spacing="-1"'))};
+const rC=()=>{const cx=240,cy=150;return svg(O,`<circle cx="${cx}" cy="${cy}" r="170" fill="${K}"/>`+rings(cx,cy,74,160,10,'#fff',1.2,.25)+`<circle cx="${cx}" cy="${cy}" r="60" fill="${C}"/>`+globe(cx,cy,38,B,2.4)+`<rect class="pill" x="20" y="22" width="150" height="40" rx="20" fill="${K}" stroke="#fff" stroke-width="2"/>`+T(39,50,'RECORDS',22,'#fff','font-weight="700"'))};
+const RV=[['R1','Le mot dans le disque, crème','La composition du logo d’origine, redessinée : sillons interrompus par le mot, le O devient un macaron orange avec un globe au trait.',rA(C,K,K,O,'#fff')],
+ ['R2','Le mot dans le disque, bleu','La même idée sur le bleu du site, sillons bleu clair et lettres blanches.',rA(B,LB,'#fff',O,'#fff')],
+ ['R3','Le mot dans le disque, noir','Version nuit : sillons orange, macaron crème et globe bleu.',rA(K,O,'#fff',C,B)],
+ ['R4','Le vinyle cadré','Le disque sort du cadre à droite, le macaron-globe devient l’image principale et le nom se pose en bas à gauche.',rB()],
+ ['R5','Le disque plein','Un vinyle noir centré sur fond orange, macaron crème, nom dans une pastille comme sur « Le grand chiffre ».',rC()]];
+document.getElementById('out').innerHTML=`<section class="opt"><header><span class="num">RECORDS</span><h2>D’après l’ancien logo du projet</h2></header><p class="why">Cinq pistes qui reprennent l’idée du logo existant, le mot RECORDS sur un disque et un globe à la place du O, avec les couleurs, la typo et les aplats du site. L’actuel « Le grand chiffre » reste visible plus bas pour comparer.</p><div class="grid">${RV.map(([n,tt,w,a])=>`<div><div class="card"><div class="art">${a}</div></div><p class="cap"><b>${n} · ${tt}</b><br>${w}</p></div>`).join('')}</div></section>`+OPT.map(([n,t,w,f])=>`<section class="opt"><header><span class="num">${n}</span><h2>${t}</h2></header><p class="why">${w}</p><div class="grid">${PR.map((p,i)=>card(p,f(p,i))).join('')}</div></section>`).join('');
 const fitPills=()=>document.querySelectorAll('rect.pill').forEach(r=>{const t=r.nextElementSibling,b=t.getBBox();r.setAttribute('width',(b.width+28).toFixed(1))});
 fitPills();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitPills);
 </script>

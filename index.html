@@ -798,7 +798,12 @@ const v14=(p,i)=>{const bg=[B,O,K][i],ln=[LB,C,B][i],hz=128;let o=T(22,40,'C-'+[
  HX.forEach((x,k)=>{o+=`<circle cx="${x}" cy="${cy}" r="29" fill="${C}"/><circle cx="${x}" cy="${cy}" r="16.2" fill="${K}"/>`;for(let t=0;t<6;t++)o+=`<rect x="${x-2.5}" y="${cy-17.7}" width="5" height="5" fill="${C}" transform="rotate(${t*60+k*30} ${x} ${cy})"/>`});
  o+=`<rect x="40" y="188" width="400" height="48" fill="${K}"/>`+T(240,221,p[0].toUpperCase(),fit(p[0],340,26,.8),'#fff','font-weight="700" text-anchor="middle" letter-spacing="3"');
  return svg(bg,o)};
-const MAP={melodynamics:[v12,0],dromnbass:[v9,0],records:[v10,0],familyaffair:[v6,0],swing:[v14,1],mama:[v13,2]},ALL=[v2,v9,v10,v12,v13,v14,v6];
+const globe=(x,y,r,c,w=1.8)=>`<g fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${r}"/><ellipse cx="${x}" cy="${y}" rx="${(r*.45).toFixed(1)}" ry="${r}"/><path d="M${x} ${y-r}V${y+r}M${x-r} ${y}H${x+r}M${(x-r*.87).toFixed(1)} ${(y-r*.5).toFixed(1)}H${(x+r*.87).toFixed(1)}M${(x-r*.87).toFixed(1)} ${(y+r*.5).toFixed(1)}H${(x+r*.87).toFixed(1)}"/></g>`;
+const rings=(x,y,a,b,st,c,w,op=1)=>{let o='';for(let r=a;r<=b;r+=st)o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${op}"/>`;return o};
+const word=(cx,base,fs,ink,lab,gl)=>{const r=fs*.375,cy=base-fs*.36,g=fs*.045;return T((cx-r-g).toFixed(1),base,'REC',fs,ink,'font-weight="700" text-anchor="end" letter-spacing="-1"')+T((cx+r+g).toFixed(1),base,'RDS',fs,ink,'font-weight="700" letter-spacing="-1"')+`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${lab}"/>`+globe(cx,+cy.toFixed(1),+(r*.62).toFixed(1),gl,fs*.024)};
+const rA=(bg,ln,ink,lab,gl)=>{const cy=135,base=cy+30.5;return svg(bg,`<clipPath id="q7"><path d="M0 0H${W}V${cy-48}H0zM0 ${cy+48}H${W}V${H}H0z"/></clipPath><g clip-path="url(#q7)">${rings(240,cy,58,190,15,ln,2.4)}</g>`+word(240,base,86,ink,lab,gl))};
+const vR=()=>rA(B,LB,'#fff',O,'#fff');
+const MAP={melodynamics:[v12,0],dromnbass:[v9,0],records:[vR,0],familyaffair:[v6,0],swing:[v14,1],mama:[v13,2]},ALL=[v2,v9,v10,v12,v13,v14,v6];
 return p=>{const m=MAP[p.id]||[ALL[p.sd%ALL.length],p.sd%3],now=new Date().getFullYear()+new Date().getMonth()/12,pr=p.e?Math.max(0,Math.min(1,(now-p.s)/(p.e+1-p.s))):.5,u=++UID;
  return m[0]([p.k,yrs(p),done(p)?'Terminé':'En cours',p.sd,p.c,pr,String(PR.indexOf(p)+1).padStart(2,'0')],m[1]).replace(/(id="|url\(#)([a-z]\d)/g,(x,a,b)=>a+b+'_'+u)}})();
 function art(c,seed){const p=PR.find(x=>x.sd===seed);return p?projArt(p):art0(c,seed)}
