@@ -789,6 +789,7 @@ nav .menu .mnl{display:none}
 .fmi{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 12px;border-radius:10px;font:500 15px/1.25 Figtree,sans-serif;cursor:pointer}
 .fmi .fmk{opacity:0}.fmi[aria-checked=true]{font-weight:700;background:#f1efea}.fmi[aria-checked=true] .fmk{opacity:1}.fmi:focus-visible{outline:2px solid #003df1;outline-offset:-2px}}
 main#view,main.view{position:relative;z-index:1}
+.shl{display:none}@media(max-width:480px){.lgl{display:none}.shl{display:inline}}
 @media(prefers-reduced-motion:reduce){.mlm[open]{animation:none}}
 @media(prefers-reduced-motion:reduce){.avp .spn{animation-duration:1.6s}}
 @media(max-width:600px){.avis{height:40px;padding:0 12px;font-size:13px;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}.avp{border-left:0}}
@@ -962,7 +963,7 @@ pages.accueil=()=>{const nx=upcoming[0],nx2=upcoming.filter(s=>s.d===nx?.d),lp=P
   <a class="tile" href="#article-${la.id}"><span class="k">Dernier article du blog<span class="r">${fd(la.d).replace(/ \d{4}$/,'')}</span></span><h3>${esc(la.ti)}</h3><span class="tag p pj" style="align-self:flex-start">${esc(PR.find(p=>p.id===la.pr).k)}</span></a>
  </div></div></section>
 <section class="wrap band" style="padding-top:0"><div class="in hsep">
- <div class="head"><h2>${PR.filter(p=>!done(p)).length} projets en cours</h2><a href="#recherche">Tous les projets →</a></div>
+ <div class="head"><h2>${PR.filter(p=>!done(p)).length} projets en cours</h2><a href="#recherche"><span class="lgl">Tous les projets</span><span class="shl">Tous</span> →</a></div>
  <div class="player" id="player"><ul class="tracks" id="tracks"></ul><div id="pcard"></div></div>
 </div></section>
 <section class="themes wrap band"><div class="in">
